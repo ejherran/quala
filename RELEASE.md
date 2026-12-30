@@ -23,7 +23,7 @@ Usa únicamente paquetes de procedencia conocida. Las sumas detectan cambios en 
 | Entorno | Comando en PowerShell | Cobertura |
 | --- | --- | --- |
 | Windows x64 | `./tools/test-release.ps1 -Native Desktop` | Ventana, atajo, protección de un valor ficticio con DPAPI, captura GDI, OCR, traducción local y cierre |
-| Linux x64 con X11 | `./tools/test-release.ps1 -Native Desktop -X11` | Captura X11 y recorrido de teclado y ratón en Xvfb, con xauth, xwininfo y xdotool |
+| Linux x64 con X11 | `./tools/test-release.ps1 -Native Desktop -X11` | Captura X11 y recorrido de teclado y ratón en Xvfb, con xauth, xwininfo, xmodmap y xdotool |
 | macOS ARM64 | `./tools/test-release.ps1 -Native Window` | Paquete de Apple Silicon, motor local, ventana, registro de atajos y cierre sin pedir grabación de pantalla |
 
 El control de escritorio abre brevemente Quala con preferencias temporales. Deja visible la frase de práctica. Si otra aplicación ocupa los atajos, revisa el resultado antes de repetir. Los comandos equivalentes del ejecutable son `--self-test` para el motor integrado, `--test-window` para abrir la ventana y `--test-desktop` para leer la frase desde pantalla y traducirla. La prueba de ventana no realiza capturas. Al ejecutar directamente el binario comprueba el código de salida y el indicador `QUALA_NATIVE_OK` en las dos pruebas de ventana.

@@ -9,6 +9,13 @@ test -x "$exe"
 unset WAYLAND_DISPLAY AVALONIA_SCREEN_SCALE_FACTORS AVALONIA_GLOBAL_SCALE_FACTOR
 xvfb-run -a -s '-screen 0 1600x900x24 -nolisten tcp' timeout 90s bash -euo pipefail -s -- "$exe" <<'SESSION'
 exe=$1
+# Older xdotool builds add Alt when they resolve F7 by name on XKB
+# layouts with multiple F7 levels. Use the server's actual keycode.
+f7=$(xmodmap -pk | awk '$3 == "(F7)" {print $1}')
+if [[ ! "$f7" =~ ^[0-9]+$ ]]; then
+    echo 'No se pudo identificar la tecla F7 de Xvfb.' >&2
+    exit 1
+fi
 work=$(mktemp -d -t quala-x11.XXXXXXXX)
 export HOME="$work"
 export XDG_DATA_HOME="$HOME/data" XDG_CONFIG_HOME="$HOME/config" XDG_CACHE_HOME="$HOME/cache"
@@ -57,7 +64,7 @@ geometry=$(xdotool getwindowgeometry --shell "$id")
 left=$(awk -F= '/^X=/ {print $2}' <<< "$geometry")
 top=$(awk -F= '/^Y=/ {print $2}' <<< "$geometry")
 echo 'X11 · F7 y selección de la frase de práctica'
-xdotool key --clearmodifiers --delay 100 F7
+xdotool key --clearmodifiers --delay 100 "$f7"
 wait_for 'Seleccionar' open
 sleep .4
 # Practice image origin (24,63) in the unscaled home window.
@@ -66,7 +73,7 @@ xdotool mousemove "$((left+89))" "$((top+181))" mousedown 1 sleep .15 \
 dismiss 'Traducci'
 echo 'X11 · Mayús + F7'
 wait_for '"Quala":' open
-xdotool key --clearmodifiers --delay 100 shift+F7
+xdotool key --clearmodifiers --delay 100 "shift+$f7"
 dismiss 'Traducci'
 echo 'X11 · Repetición desde otra instancia'
 timeout 5s "$exe" --repeat
