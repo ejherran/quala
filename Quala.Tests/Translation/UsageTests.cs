@@ -5,6 +5,7 @@ using Xunit;
 
 namespace Quala.Tests;
 
+[Collection<BlockingWorkerTests>]
 public sealed class UsageTests : IDisposable
 {
     sealed class Clock : TimeProvider

@@ -16,6 +16,7 @@ using Xunit;
 [assembly: AvaloniaTestApplication(typeof(Quala.Tests.UiTests))]
 namespace Quala.Tests;
 
+[Collection<BlockingWorkerTests>]
 public sealed partial class UiTests : IAsyncDisposable
 {
     // The native launcher drains MainWindow.Shutdown after the dispatcher exits.

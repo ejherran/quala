@@ -8,6 +8,7 @@ using Xunit;
 
 namespace Quala.Tests;
 
+[Collection<BlockingWorkerTests>]
 public class EngineTests
 {
     [Fact]

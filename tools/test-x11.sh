@@ -27,7 +27,8 @@ wait_for() {
         id=$(windows | awk -v name="$title" 'index($0,name) { print $1; exit }')
         if [[ "$state" == closed && -z "$id" ]]; then return; fi
         if [[ "$state" == open && -n "$id" ]]; then
-            if xdotool windowfocus "$id" 2>/dev/null; then return; fi
+            if xdotool windowfocus "$id" 2>/dev/null &&
+               [[ "$(xdotool getwindowfocus -f)" == "$((id))" ]]; then return; fi
         fi
         sleep .1
     done
@@ -38,29 +39,36 @@ wait_for() {
 dismiss() {
     wait_for "$1" open
     sleep .5
-    xdotool key Escape
+    xdotool key --delay 100 Escape
     wait_for "$1" closed
     sleep .4
 }
 "$exe" &
 app=$!
 wait_for '"Quala":' open
-sleep 1
+# Exercise the command pipe and wait for a full selection cycle before
+# testing global keys. The X11 window can be mapped during startup.
+echo 'X11 · Selección desde otra instancia y cancelación'
+timeout 5s "$exe" --capture
+dismiss 'Seleccionar'
+wait_for '"Quala":' open
 id=$(windows | awk '/"Quala":/ {print $1; exit}')
 geometry=$(xdotool getwindowgeometry --shell "$id")
 left=$(awk -F= '/^X=/ {print $2}' <<< "$geometry")
 top=$(awk -F= '/^Y=/ {print $2}' <<< "$geometry")
-xdotool key F7
+echo 'X11 · F7 y selección de la frase de práctica'
+xdotool key --clearmodifiers --delay 100 F7
 wait_for 'Seleccionar' open
 sleep .4
 # Practice image origin (24,63) in the unscaled home window.
 xdotool mousemove "$((left+89))" "$((top+181))" mousedown 1 sleep .15 \
     mousemove "$((left+407))" "$((top+217))" sleep .15 mouseup 1
 dismiss 'Traducci'
-xdotool key shift+F7
+echo 'X11 · Mayús + F7'
+wait_for '"Quala":' open
+xdotool key --clearmodifiers --delay 100 shift+F7
 dismiss 'Traducci'
-timeout 5s "$exe" --capture
-dismiss 'Seleccionar'
+echo 'X11 · Repetición desde otra instancia'
 timeout 5s "$exe" --repeat
 dismiss 'Traducci'
 xdotool mousemove "$((left+456))" "$((top+29))" click 1
