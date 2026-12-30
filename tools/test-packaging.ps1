@@ -60,7 +60,16 @@ function Test-QualaNestedInputs([string]$work, [string[]]$original) {
             Set-Content -LiteralPath $pair.Key -Encoding utf8NoBOM
     }
     $probe = Join-Path $work 'nested.zip'
-    New-QualaSources $probe
+    # Exercise the macOS /var -> /private/var case on Unix runners too.
+    # Only the root has an alias. Links inside the project remain forbidden.
+    if ($IsWindows) { New-QualaSources $probe }
+    else {
+        $aliasPath = Join-Path $work 'source-alias'
+        [IO.Directory]::CreateSymbolicLink($aliasPath, $PWD.ProviderPath) | Out-Null
+        Push-Location -LiteralPath $aliasPath
+        try { New-QualaSources $probe }
+        finally { Pop-Location; [IO.Directory]::Delete($aliasPath) }
+    }
     $names = @(Get-QualaArchiveNames $probe)
     $delta = Compare-Object ($original + $files) $names -CaseSensitive
     if ($delta) { throw "El inventario de la prueba anidada difiere: $($delta.InputObject -join ', ')" }

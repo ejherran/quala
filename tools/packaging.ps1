@@ -67,14 +67,17 @@ function Resolve-QualaSource([string]$path) {
 }
 
 function Get-QualaProjectInputs([string]$project, [bool]$professional) {
-    $dir = Split-Path -Parent $project
     $kinds = 'Compile,AvaloniaXaml,AvaloniaResource,EmbeddedResource,Resource,Page,AdditionalFiles,Content,None,ProjectReference'
-    $properties = 'ApplicationManifest,ApplicationIcon,NuGetPackageRoot'
+    $properties = 'ApplicationManifest,ApplicationIcon,NuGetPackageRoot,MSBuildStartupDirectory,MSBuildProjectDirectory'
     $json = & $sdk msbuild $project -nologo -nr:false -m:1 -p:Configuration=Release "-p:ProfessionalGemini=$professional" `
         "-getItem:$kinds" "-getProperty:$properties"
     if ($LASTEXITCODE) { throw "No se pudo evaluar $project. $json" }
     $data = ($json -join [Environment]::NewLine) | ConvertFrom-Json -AsHashtable
     if (!$data.Items.Compile.Count) { throw "No se encontraron archivos de compilación en $project." }
+    # PowerShell may retain /var while MSBuild reports /private/var on macOS.
+    # Relativize in MSBuild's own coordinates, then validate each path again
+    # from the working directory in Resolve-QualaSource, including link checks.
+    $startup = $data.Properties.MSBuildStartupDirectory
     foreach ($pair in $data.Items.GetEnumerator()) {
         $kind = $pair.Key
         foreach ($item in $pair.Value) {
@@ -85,15 +88,16 @@ function Get-QualaProjectInputs([string]$project, [bool]$professional) {
             # NuGet may contribute its own test host and adapter binaries.
             $package = [IO.Path]::GetRelativePath($data.Properties.NuGetPackageRoot, $path).Replace('\','/')
             if (!$package.StartsWith('../') -and ![IO.Path]::IsPathRooted($package)) { continue }
-            $name = [IO.Path]::GetRelativePath($PWD.ProviderPath, $path).Replace('\','/')
+            $name = [IO.Path]::GetRelativePath($startup, $path).Replace('\','/')
             # Rehydrated and hash-checked by models.ps1, separate from sources.
             if ($kind -eq 'Content' -and $name -match '^(models/onnx/[^/]+\.(onnx|json|spm)|build/branding/google-[^/]+\.png)$') { continue }
-            $path
+            $name
         }
     }
     foreach ($key in 'ApplicationManifest','ApplicationIcon') {
         if ($data.Properties[$key]) {
-            [IO.Path]::GetFullPath($data.Properties[$key], (Join-Path $PWD $dir))
+            $file = [IO.Path]::GetFullPath($data.Properties[$key], $data.Properties.MSBuildProjectDirectory)
+            [IO.Path]::GetRelativePath($startup, $file)
         }
     }
 }
