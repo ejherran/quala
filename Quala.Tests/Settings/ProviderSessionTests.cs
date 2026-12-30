@@ -77,8 +77,10 @@ public sealed class ProviderSessionTests : IDisposable
             mode => mode == Engine.MyMemory ? "Unavailable" : null);
         Assert.False(session.Switch(Engine.MyMemory));
         Assert.Equal(Engine.Local, session.Target.Mode);
-        session.SaveShortcut(9);
+        session.SaveGeneral(9, true);
         Assert.Equal(Engine.MyMemory, Preferences.Load(PathName).Engine);
+        Assert.True(Preferences.Load(PathName).CheckUpdatesOnStartup);
+        Assert.True(session.Current.CheckUpdatesOnStartup);
         Assert.Equal(9, session.Current.Key);
     }
 }

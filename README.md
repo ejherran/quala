@@ -1,4 +1,4 @@
-# Quala 3.21.0
+# Quala 3.22.0
 
 Quala traduce del inglés al español el texto que selecciones en pantalla. Pulsa **F7**, arrastra sobre una frase y lee la traducción en una ventana superpuesta. Funciona con documentos, páginas web, aplicaciones y juegos.
 
@@ -25,12 +25,18 @@ El botón de ajustes en la esquina superior derecha abre una ventana más amplia
 
 | Sección | Qué puedes hacer |
 | --- | --- |
-| General | Asignar la tecla de captura, consultar los atajos, vaciar la caché y revisar el diagnóstico. |
+| General | Asignar la tecla de captura, consultar los atajos, comprobar actualizaciones, vaciar la caché y revisar el diagnóstico. |
 | Traductores | Elegir un proveedor, configurar su acceso y consultar sus condiciones. |
 | Apariencia | Editar perfiles, ver el resultado y ajustar la tarjeta o los subtítulos. |
 | Acerca de | Consultar la versión, la privacidad y la licencia sin salir de Quala. |
 
 Guarda cada sección con su propio botón. Al volver a Inicio se descartan las ediciones pendientes. Vaciar la caché y confirmar el borrado de una credencial tienen efecto inmediato.
+
+### Actualizaciones
+
+Abre **Ajustes → General → Actualizaciones** y pulsa **Comprobar ahora** para consultar la [última versión estable de Quala en GitHub](https://github.com/ejherran/quala/releases/latest). Si prefieres recibir el aviso al abrir la aplicación, activa **Comprobar al iniciar Quala** y pulsa **Guardar cambios**. Esta opción viene desactivada.
+
+Si hay una versión más reciente, verás un aviso en Inicio. Pulsa **Ver en GitHub** para leer las novedades y descargar el paquete de tu plataforma. Puedes cerrar el aviso y volver al enlace desde General. La descarga y la instalación son manuales.
 
 ### Diagnóstico de sesión
 
@@ -177,9 +183,9 @@ Los paquetes incluyen .NET y los modelos. Las bibliotecas del escritorio y los p
 
 | Sistema | Paquete y uso | Integración |
 | --- | --- | --- |
-| Windows x64 | `Quala-3.21.0-win-x64.zip` → `Quala-3.21.0-win-x64/Quala.exe` | Atajos globales, captura GDI y bandeja del sistema. |
-| Linux x64 | `tar -xzf Quala-3.21.0-linux-x64.tar.gz` y luego `./Quala-3.21.0-linux-x64/Quala` | Escritorio gráfico con X11 o XWayland, fontconfig y las [dependencias de Avalonia](https://docs.avaloniaui.net/docs/supported-platforms). |
-| macOS con Apple Silicon | Extrae `Quala-3.21.0-osx-arm64.tar.gz`. Contiene `Quala.app`. | Versión de desarrollo sin firma de distribución ni notarización. macOS puede bloquearla. Requiere permiso para grabar la pantalla. |
+| Windows x64 | `Quala-3.22.0-win-x64.zip` → `Quala-3.22.0-win-x64/Quala.exe` | Atajos globales, captura GDI y bandeja del sistema. |
+| Linux x64 | `tar -xzf Quala-3.22.0-linux-x64.tar.gz` y luego `./Quala-3.22.0-linux-x64/Quala` | Escritorio gráfico con X11 o XWayland, fontconfig y las [dependencias de Avalonia](https://docs.avaloniaui.net/docs/supported-platforms). |
+| macOS con Apple Silicon | Extrae `Quala-3.22.0-osx-arm64.tar.gz`. Contiene `Quala.app`. | Versión de desarrollo sin firma de distribución ni notarización. macOS puede bloquearla. Requiere permiso para grabar la pantalla. |
 
 **Linux.** En X11, Quala usa Xlib para capturar y X11-XCB para los atajos. Admite imágenes BGR de 32 bits. En una sesión Wayland se necesitan [slurp](https://github.com/emersion/slurp) y [grim](https://github.com/emersion/grim) y un compositor compatible. En ese caso asigna dos atajos del escritorio a la ruta completa de Quala con `--capture` y `--repeat`. El compositor controla la selección y la posición de las ventanas. El soporte de Wayland es parcial.
 
@@ -287,4 +293,4 @@ Copyright © 2026 Quala contributors. SPDX-License-Identifier: `GPL-3.0-or-later
 
 Quala es software libre. Puedes redistribuirlo y modificarlo bajo la [Licencia Pública General de GNU](LICENSE), versión 3 o, a tu elección, cualquier versión posterior publicada por la Free Software Foundation. Se entrega sin garantía, incluso sin garantía implícita de comerciabilidad o idoneidad para un propósito particular. Los modelos, bibliotecas y marcas mantienen sus propias condiciones. Consulta los [créditos](CREDITOS.md) y los [avisos de terceros](THIRD_PARTY_NOTICES.md).
 
-Para preparar una publicación, ejecuta las pruebas y `./tools/build.ps1` desde la misma revisión. Publica juntos los archivos de `dist/releases/3.21.0/` en la versión de GitHub correspondiente, incluido **Quala-3.21.0-source.zip** con el código fuente, los scripts de compilación y los archivos de bloqueo. Ofrece ese código sin coste junto a los binarios mientras los distribuyas. Separa los paquetes profesionales y conserva los avisos de terceros. Comprueba las sumas con `Get-FileHash` o `sha256sum -c SHA256-All.txt`.
+Para preparar una publicación, ejecuta las pruebas y `./tools/build.ps1` desde la misma revisión. Publica juntos los archivos de `dist/releases/3.22.0/` en la versión de GitHub correspondiente, incluido **Quala-3.22.0-source.zip** con el código fuente, los scripts de compilación y los archivos de bloqueo. Ofrece ese código sin coste junto a los binarios mientras los distribuyas. Separa los paquetes profesionales y conserva los avisos de terceros. Comprueba las sumas con `Get-FileHash` o `sha256sum -c SHA256-All.txt`.

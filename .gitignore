@@ -12,6 +12,8 @@ Thumbs.db
 *.p12
 *.dmp
 *.core
+# On case-insensitive filesystems the dump pattern also matches the source directory.
+!/Quala.Core/
 core.[0-9]*
 *.pem
 *.key

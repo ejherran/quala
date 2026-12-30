@@ -117,6 +117,7 @@ public partial class MainWindow
                 Math.Clamp(homePosition.Y - dy, work.Y, Math.Max(work.Y, work.Bottom - (int)Math.Ceiling((Settings.Height + 60) * DesktopScaling))));
         }
         KeyChoice.SelectedIndex = (shortcut == 0 ? preferences.Key : shortcut) - 2;
+        CheckOnStartup.IsChecked = preferences.CheckUpdatesOnStartup;
         GeneralError.Text = "";
         CacheInfo.Text = "Reutiliza frases repetidas. Al vaciarla se conservan los contadores.";
         Dashboard.IsVisible = HomeScroll.IsVisible = SettingsButton.IsVisible = false;
@@ -160,7 +161,10 @@ public partial class MainWindow
         }
         try
         {
-            session.SaveShortcut(key);
+            // Changing only the update preference must not make a fallback hotkey permanent.
+            bool automatic = CheckOnStartup.IsChecked == true;
+            int savedKey = !changed && automatic != preferences.CheckUpdatesOnStartup ? preferences.Key : key;
+            session.SaveGeneral(savedKey, automatic);
             if (changed) shortcut = key;
             Refresh();
             ShowDashboard();
@@ -168,7 +172,7 @@ public partial class MainWindow
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             if (changed) platform.SetHotkey(shortcut);
-            GeneralError.Text = "No se pudo guardar el atajo.";
+            GeneralError.Text = "No se pudieron guardar los ajustes.";
             platform.Diagnostics.Record(Stage.Storage);
         }
     }

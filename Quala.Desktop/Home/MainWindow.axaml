@@ -28,6 +28,18 @@
       </Grid>
       <ScrollViewer x:Name="HomeScroll" HorizontalScrollBarVisibility="Disabled">
         <StackPanel x:Name="Dashboard" Margin="23,4,23,22">
+          <Border x:Name="UpdateNotice" IsVisible="False" CornerRadius="10" Padding="13,5,4,5"
+                  Background="#193532" Margin="0,0,0,12">
+            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+              <TextBlock x:Name="UpdateTitle" Foreground="{StaticResource Mint}" FontWeight="SemiBold"
+                         VerticalAlignment="Center" TextWrapping="Wrap"/>
+              <HyperlinkButton x:Name="UpdateLink" Grid.Column="1" Content="Ver en GitHub ↗" Padding="4"/>
+              <Button x:Name="DismissUpdateButton" Grid.Column="2" Classes="tool" Click="DismissUpdate"
+                      ToolTip.Tip="Ocultar aviso" AutomationProperties.Name="Ocultar aviso">
+                <PathIcon Width="12" Height="12" Data="M0,1.6 L1.6,0 8,6.4 14.4,0 16,1.6 9.6,8 16,14.4 14.4,16 8,9.6 1.6,16 0,14.4 6.4,8 Z"/>
+              </Button>
+            </Grid>
+          </Border>
           <Border CornerRadius="14" ClipToBounds="True">
             <Grid>
               <Image Source="avares://Quala.Desktop/Assets/scene.png" Width="448" Height="160" x:Name="Practice" RenderOptions.BitmapInterpolationMode="HighQuality"/>
@@ -190,6 +202,23 @@
                         </Grid>
                       </StackPanel>
                     </Border>
+                    <TextBlock Classes="eyebrow" Text="ACTUALIZACIONES" Margin="0,12,0,0"/>
+                    <Border Classes="section">
+                      <StackPanel Spacing="9">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                          <StackPanel Spacing="4" VerticalAlignment="Center">
+                            <TextBlock Classes="rowLabel" Text="Versiones estables en GitHub"/>
+                            <TextBlock x:Name="UpdateStatus" Classes="detail" TextWrapping="Wrap"
+                                       Text="Quala te avisa si hay una versión nueva."/>
+                            <HyperlinkButton x:Name="ReleaseLink" IsVisible="False" Padding="0,2" Content="Ver en GitHub ↗"/>
+                          </StackPanel>
+                          <Button x:Name="CheckUpdatesButton" Grid.Column="1" VerticalAlignment="Center"
+                                  Content="Comprobar ahora" Click="CheckUpdates"/>
+                        </Grid>
+                        <Border Classes="line"/>
+                        <CheckBox x:Name="CheckOnStartup" Content="Comprobar al iniciar Quala"/>
+                      </StackPanel>
+                    </Border>
                     <TextBlock Classes="eyebrow" Text="CACHÉ Y DIAGNÓSTICO" Margin="0,12,0,0"/>
                     <Border Classes="section">
                       <Grid ColumnDefinitions="*,Auto" ColumnSpacing="20">
@@ -221,7 +250,7 @@
                   <Border Classes="footer">
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
                       <Button Classes="save" Content="Cancelar" Click="CancelSettings"/>
-                      <Button x:Name="SaveGeneralButton" Classes="save primary" Content="Guardar atajo" Click="SaveGeneral"/>
+                      <Button x:Name="SaveGeneralButton" Classes="save primary" Content="Guardar cambios" Click="SaveGeneral"/>
                     </StackPanel>
                   </Border>
                 </StackPanel>

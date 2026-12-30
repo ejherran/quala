@@ -88,11 +88,11 @@ public sealed class ProviderSession
         return true;
     }
 
-    public void SaveShortcut(int key)
+    public void SaveGeneral(int key, bool checkUpdatesOnStartup)
     {
         if (key is < 2 or > 11) throw new ArgumentOutOfRangeException(nameof(key));
-        store.Save(store.Saved with { Key = key });
-        Current = Current with { Key = key };
+        store.Save(store.Saved with { Key = key, CheckUpdatesOnStartup = checkUpdatesOnStartup });
+        Current = Current with { Key = key, CheckUpdatesOnStartup = checkUpdatesOnStartup };
     }
 
     public void RemoveCredential(Engine mode)

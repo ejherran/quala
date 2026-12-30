@@ -27,9 +27,11 @@ public partial class MainWindow : Window
     int shortcut;
     internal int RegisteredShortcut => shortcut;
 
-    public MainWindow(DesktopPlatform platform, string? settingsFile = null, Pipeline? service = null)
+    public MainWindow(DesktopPlatform platform, string? settingsFile = null, Pipeline? service = null,
+                      GitHubUpdates? updates = null)
     {
         InitializeComponent();
+        this.updates = updates ?? new GitHubUpdates();
         var assembly = typeof(MainWindow).Assembly;
         var version = assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion
                       ?? assembly.GetName().Version!.ToString(3);
@@ -79,6 +81,7 @@ public partial class MainWindow : Window
             if (platform.SetHotkey(n)) { shortcut = n; break; }
         Refresh();
         _ = PrepareModelsAsync(startup: true);
+        if (preferences.CheckUpdatesOnStartup) _ = CheckUpdatesAsync();
     }
 
     void AfterProviderChange(Engine? previous)

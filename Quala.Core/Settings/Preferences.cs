@@ -17,7 +17,7 @@ public sealed record Preferences(int Key = 7, Engine Engine = Engine.Local, stri
                                  AiOptions? Gemini = null, AiOptions? Groq = null, AiOptions? OpenRouter = null,
                                  AiOptions? OpenAI = null, string? AcceptedTerms = null,
                                  ServerOptions? Ollama = null, ServerOptions? LmStudio = null,
-                                 string[]? OtherAcceptedTerms = null)
+                                 string[]? OtherAcceptedTerms = null, bool CheckUpdatesOnStartup = false)
 {
     public override string ToString() => $"Preferences (Key = {Key}, Engine = {Engine})";
 

@@ -1,8 +1,14 @@
-# Privacidad en Quala 3.21.0
+# Privacidad en Quala 3.22.0
 
 Quala funciona en tu equipo. El proyecto no opera un servidor de traducción, no recoge estadísticas de uso de la aplicación y no recibe tus claves.
 
 El selector **Traductor** de Inicio usa la configuración y las autorizaciones guardadas. Cambiar de traductor guarda tu elección sin hacer solicitudes a los proveedores ni reenviar la captura anterior. Si cambias de traductor o abres Ajustes, se cancela la captura pendiente y se descarta cualquier imagen que llegue tarde. Cancelar no retira el texto que ya se haya enviado. Para autorizar un servicio nuevo, abre **Ajustes → Traductores**.
+
+## Actualizaciones
+
+Al pulsar **Comprobar ahora** en Ajustes → General, Quala consulta por HTTPS la última versión estable de **ejherran/quala** en **api.github.com**. Si activas **Comprobar al iniciar Quala**, la misma consulta se hace una vez al abrir la aplicación, incluso con el traductor local. Está desactivada por defecto.
+
+GitHub recibe la dirección IP de la conexión y el nombre de la aplicación. La comparación de versiones se hace en tu equipo. La consulta no incluye la versión instalada, capturas, texto, claves, correo ni un identificador de usuario. **Ver en GitHub** abre la página de la versión en tu navegador habitual.
 
 ## Captura y reconocimiento
 
