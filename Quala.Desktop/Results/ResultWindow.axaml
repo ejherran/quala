@@ -1,0 +1,81 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Quala.Desktop"
+        x:Class="Quala.Desktop.ResultWindow" Classes="quala" Title="Quala · Traducción" Width="480" Topmost="True">
+  <Window.Styles>
+    <Style Selector="Button.tool">
+      <Setter Property="Height" Value="28"/>
+      <Setter Property="Width" Value="30"/>
+      <Setter Property="Padding" Value="6"/>
+      <Setter Property="CornerRadius" Value="7"/>
+    </Style>
+    <Style Selector="TextBlock.language">
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="Margin" Value="1,0"/>
+    </Style>
+  </Window.Styles>
+  <Grid x:Name="OverlayRoot" Background="Transparent">
+    <Border x:Name="Surface" BorderThickness="1" BorderBrush="{StaticResource Rule}" Padding="18,12,18,18">
+      <Grid RowDefinitions="Auto,*,Auto">
+        <Grid x:Name="Header" ColumnDefinitions="Auto,Auto,*,Auto,Auto" Background="Transparent" Margin="0,0,0,6" PointerPressed="DragHeader">
+          <Image Source="avares://Quala.Desktop/Assets/quala.png" Width="20" Height="20"/>
+          <TextBlock Grid.Column="1" Text="Quala" VerticalAlignment="Center" FontSize="15" FontWeight="SemiBold" Margin="7,0,12,0"/>
+          <Border Grid.Column="2" x:Name="ProviderRule" BorderThickness="1,0,0,0" Padding="11,0,0,0" VerticalAlignment="Center">
+            <TextBlock x:Name="Provider" FontSize="12" TextTrimming="CharacterEllipsis"/>
+          </Border>
+          <Border Grid.Column="3" x:Name="EscKey" Classes="key" Padding="6,2" Margin="4,0"><TextBlock Text="Esc" FontSize="11"/></Border>
+          <Button Grid.Column="4" x:Name="CloseButton" Classes="tool" ToolTip.Tip="Cerrar (Esc)" AutomationProperties.Name="Cerrar" Click="Exit">
+            <PathIcon Width="14" Height="14" Data="M0,1.6 L1.6,0 8,6.4 14.4,0 16,1.6 9.6,8 16,14.4 14.4,16 8,9.6 1.6,16 0,14.4 6.4,8 Z"/>
+          </Button>
+        </Grid>
+        <ScrollViewer Grid.Row="1" x:Name="Scroll" Classes="reading" AllowAutoHide="False"
+                      HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+          <StackPanel>
+            <StackPanel x:Name="Compact" IsVisible="False">
+              <Grid x:Name="EnglishHeader" ColumnDefinitions="*,Auto,Auto">
+                <TextBlock x:Name="EnglishLabel" Foreground="{StaticResource Muted}" Classes="language" Text="Inglés"/>
+                <Button Grid.Column="1" x:Name="RetryButton" Content="Traducir de nuevo" Padding="11,4" FontSize="12"
+                        IsVisible="False" Click="Retry" Margin="5,0,8,0"/>
+                <Button Grid.Column="2" x:Name="CopyEnglish" Classes="tool" ToolTip.Tip="Copiar inglés" AutomationProperties.Name="Copiar inglés" Click="Copy" Tag="en">
+                  <Path x:Name="EnglishIcon" Width="16" Height="16" StrokeThickness="1.5" Stroke="{StaticResource Muted}" Data="M7,5 H13 Q15,5 15,7 V13 Q15,15 13,15 H7 Q5,15 5,13 V7 Q5,5 7,5 Z M11,3 Q11,1 9,1 H3 Q1,1 1,3 V9 Q1,11 3,11"/>
+                </Button>
+              </Grid>
+              <TextBox Classes="phrase" x:Name="Original" FontSize="16" Foreground="#D9DFEE"
+                       ToolTip.Tip="Corrige el texto y pulsa Ctrl + Entrar para volver a traducir."/>
+              <StackPanel x:Name="Translated" IsVisible="False">
+                <Border x:Name="Divider" Height="1" Background="{StaticResource Rule}" Margin="0,9,0,6"/>
+                <local:SubtitleText x:Name="Subtitle" IsVisible="False" PointerPressed="DragHeader"/>
+                <Grid ColumnDefinitions="*,Auto">
+                  <TextBlock x:Name="SpanishLabel" Foreground="{StaticResource Mint}" Classes="language" Text="Español"/>
+                  <Button x:Name="CopySpanish" Grid.Column="1" Classes="tool" ToolTip.Tip="Copiar español" AutomationProperties.Name="Copiar español" Click="Copy" Tag="es">
+                    <Path x:Name="SpanishIcon" Width="16" Height="16" StrokeThickness="1.5" Stroke="{StaticResource Muted}" Data="M7,5 H13 Q15,5 15,7 V13 Q15,15 13,15 H7 Q5,15 5,13 V7 Q5,5 7,5 Z M11,3 Q11,1 9,1 H3 Q1,1 1,3 V9 Q1,11 3,11"/>
+                  </Button>
+                </Grid>
+                <TextBox Classes="phrase" x:Name="Spanish" FontSize="19" FontWeight="SemiBold" IsReadOnly="True"/>
+              </StackPanel>
+            </StackPanel>
+            <Border x:Name="Notice" IsVisible="False" Background="#352C21" Padding="11,8" CornerRadius="7" Margin="0,10,0,0">
+              <TextBlock x:Name="NoticeText" Foreground="#FFDA9A" FontSize="13" TextWrapping="Wrap"/>
+            </Border>
+            <TextBlock x:Name="Status" Text="Leyendo el texto…" Margin="0,5" Classes="help"/>
+            <Button x:Name="LocalButton" IsVisible="False" Click="UseLocal" Margin="0,7,0,0" HorizontalAlignment="Stretch"
+                    Content="Traducir en el equipo"/>
+          </StackPanel>
+        </ScrollViewer>
+        <Border x:Name="GoogleCredit" Grid.Row="2" HorizontalAlignment="Right" Background="Transparent"
+                CornerRadius="5" Padding="5,2" Margin="0,2,0,0" IsVisible="{Binding #GoogleAttribution.IsVisible}">
+          <Image x:Name="GoogleAttribution" Width="122" Height="16" IsVisible="False"
+                 AutomationProperties.Name="Traducción automática de Google Translate"/>
+        </Border>
+      </Grid>
+    </Border>
+    <Button x:Name="DismissSubtitle" IsVisible="False" HorizontalAlignment="Right" VerticalAlignment="Top"
+            Width="{x:Static local:OverlayFrame.CloseSize}" Height="{x:Static local:OverlayFrame.CloseSize}"
+            MinWidth="0" MinHeight="0" Padding="5" CornerRadius="0,10,0,8"
+            Background="#E0121620" Foreground="White"
+            ToolTip.Tip="Cerrar subtítulos (Esc)" AutomationProperties.Name="Cerrar subtítulos" Click="Exit">
+      <PathIcon Width="12" Height="12" Data="M0,1.6 L1.6,0 8,6.4 14.4,0 16,1.6 9.6,8 16,14.4 14.4,16 8,9.6 1.6,16 0,14.4 6.4,8 Z"/>
+    </Button>
+  </Grid>
+</Window>

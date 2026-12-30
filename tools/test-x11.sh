@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+set -euo pipefail
+
+# Never send synthetic input to the caller's desktop. Always start a private
+# display with a known resolution, no window manager and fresh preferences.
+exe=$(realpath "${1:?Se requiere la ruta al ejecutable Linux de Quala}")
+test -x "$exe"
+unset WAYLAND_DISPLAY AVALONIA_SCREEN_SCALE_FACTORS AVALONIA_GLOBAL_SCALE_FACTOR
+xvfb-run -a -s '-screen 0 1600x900x24 -nolisten tcp' timeout 90s bash -euo pipefail -s -- "$exe" <<'SESSION'
+exe=$1
+work=$(mktemp -d -t quala-x11.XXXXXXXX)
+export HOME="$work"
+export XDG_DATA_HOME="$HOME/data" XDG_CONFIG_HOME="$HOME/config" XDG_CACHE_HOME="$HOME/cache"
+app=
+cleanup() {
+    if [[ -n "$app" ]]; then kill "$app" 2>/dev/null || true; fi
+    rm -rf -- "${work:?}"
+}
+trap cleanup EXIT
+trap 'exit 1' TERM
+windows() { xwininfo -root -tree | grep -F '("Quala" "Quala")' || true; }
+wait_for() {
+    local title=$1 state=$2 id
+    for ((i=0; i<150; i++)); do
+        kill -0 "$app"
+        id=$(windows | awk -v name="$title" 'index($0,name) { print $1; exit }')
+        if [[ "$state" == closed && -z "$id" ]]; then return; fi
+        if [[ "$state" == open && -n "$id" ]]; then
+            if xdotool windowfocus "$id" 2>/dev/null; then return; fi
+        fi
+        sleep .1
+    done
+    echo "Tiempo agotado ($title, $state)" >&2
+    windows >&2
+    return 1
+}
+dismiss() {
+    wait_for "$1" open
+    sleep .5
+    xdotool key Escape
+    wait_for "$1" closed
+    sleep .4
+}
+"$exe" &
+app=$!
+wait_for '"Quala":' open
+sleep 1
+id=$(windows | awk '/"Quala":/ {print $1; exit}')
+geometry=$(xdotool getwindowgeometry --shell "$id")
+left=$(awk -F= '/^X=/ {print $2}' <<< "$geometry")
+top=$(awk -F= '/^Y=/ {print $2}' <<< "$geometry")
+xdotool key F7
+wait_for 'Seleccionar' open
+sleep .4
+# Practice image origin (24,63) in the unscaled home window.
+xdotool mousemove "$((left+89))" "$((top+181))" mousedown 1 sleep .15 \
+    mousemove "$((left+407))" "$((top+217))" sleep .15 mouseup 1
+dismiss 'Traducci'
+xdotool key shift+F7
+dismiss 'Traducci'
+timeout 5s "$exe" --capture
+dismiss 'Seleccionar'
+timeout 5s "$exe" --repeat
+dismiss 'Traducci'
+xdotool mousemove "$((left+456))" "$((top+29))" click 1
+wait "$app"
+app=
+echo 'X11 validado con selección, repetición, Escape, segunda instancia y cierre.'
+SESSION

@@ -1,0 +1,258 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:Quala.Desktop" x:Class="Quala.Desktop.AppearanceEditor">
+  <UserControl.Styles>
+    <Style Selector="TextBlock.title">
+      <Setter Property="FontSize" Value="15"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="ListBoxItem">
+      <Setter Property="Background" Value="#1C2433"/>
+      <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <ContentPresenter Content="{TemplateBinding Content}" Background="{TemplateBinding Background}"
+                            Foreground="{TemplateBinding Foreground}" CornerRadius="9" Padding="0,9" Margin="3,0"
+                            HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="ListBoxItem:pointerover">
+      <Setter Property="Background" Value="#344055"/>
+    </Style>
+    <Style Selector="ListBoxItem:selected">
+      <Setter Property="Background" Value="#193932"/>
+      <Setter Property="Foreground" Value="{StaticResource Mint}"/>
+    </Style>
+    <Style Selector="ListBoxItem PathIcon">
+      <Setter Property="Width" Value="20"/>
+      <Setter Property="Height" Value="16"/>
+      <Setter Property="HorizontalAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="ListBoxItem TextBlock">
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="FontSize" Value="13"/>
+    </Style>
+  </UserControl.Styles>
+  <Grid RowDefinitions="Auto,Auto,*">
+    <ListBox x:Name="AppearanceSection" Margin="-3,0,-3,10" Background="Transparent" BorderThickness="0" Padding="0"
+             SelectionMode="AlwaysSelected" AutomationProperties.Name="Sección de apariencia"
+             ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Disabled">
+      <ListBox.ItemsPanel>
+        <ItemsPanelTemplate><UniformGrid Rows="1" Columns="4"/></ItemsPanelTemplate>
+      </ListBox.ItemsPanel>
+      <ListBoxItem x:Name="TextTab"><TextBlock Text="Texto"/></ListBoxItem>
+      <ListBoxItem x:Name="ColorTab"><TextBlock Text="Colores"/></ListBoxItem>
+      <ListBoxItem x:Name="SizeTab"><TextBlock Text="Tamaño y posición"/></ListBoxItem>
+      <ListBoxItem x:Name="FrameTab"><TextBlock Text="Marco"/></ListBoxItem>
+    </ListBox>
+    <Border Grid.Row="1" MinHeight="120" CornerRadius="12" ClipToBounds="True">
+      <Border.Background>
+        <ImageBrush Source="avares://Quala.Desktop/Assets/scene.png" SourceRect="0%,0%,100%,74%" Stretch="UniformToFill" AlignmentY="Top"/>
+      </Border.Background>
+      <Grid>
+        <Grid x:Name="SizePreview" Height="120" Margin="8" IsVisible="False">
+          <Border x:Name="SizeOutline" BorderBrush="{StaticResource Mint}" BorderThickness="1.5" CornerRadius="7"
+                  Background="#D512242D" ClipToBounds="True">
+            <StackPanel VerticalAlignment="Center" Margin="10,0" Spacing="5">
+              <Border Background="#DAFFFFFF" Height="3" CornerRadius="2"/>
+              <Border Background="#ABFFFFFF" Height="3" CornerRadius="2"/>
+              <Border Background="#ABFFFFFF" Height="3" CornerRadius="2" Margin="0,0,24,0"/>
+            </StackPanel>
+          </Border>
+        </Grid>
+        <Viewbox x:Name="SampleFit" MaxHeight="176" StretchDirection="DownOnly" Stretch="Uniform">
+          <Border x:Name="Sample" CornerRadius="8" Margin="10" Padding="16,5"
+                  HorizontalAlignment="Center" VerticalAlignment="Center">
+            <ScrollViewer x:Name="SampleScroll" Classes="reading" AllowAutoHide="False"
+                          HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Disabled">
+              <StackPanel Spacing="2">
+                <TextBlock x:Name="SampleEnglish" Text="Good morning!" TextWrapping="Wrap"/>
+                <TextBlock x:Name="SampleSpanish" Text="¡Buenos días!" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                <local:SubtitleText x:Name="SampleSubtitle" IsVisible="False"/>
+              </StackPanel>
+            </ScrollViewer>
+          </Border>
+        </Viewbox>
+      </Grid>
+    </Border>
+    <ScrollViewer Grid.Row="2" x:Name="StyleScroll" Classes="settingsScroll" Margin="0,6,0,0" AllowAutoHide="False">
+      <StackPanel>
+        <local:FrameEditor x:Name="CardFrame" IsVisible="False"/>
+        <local:FrameEditor x:Name="SubtitleFrame" IsVisible="False"/>
+        <StackPanel x:Name="SizeSettings" IsVisible="False">
+          <TextBlock Text="Posición" Classes="title" Margin="0,14,0,9"/>
+          <ListBox x:Name="Placement" Margin="-3,0" Background="Transparent" BorderThickness="0" Padding="0"
+                   SelectionMode="AlwaysSelected" AutomationProperties.Name="Posición de la traducción"
+                   ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Disabled">
+            <ListBox.ItemsPanel>
+              <ItemsPanelTemplate><UniformGrid Rows="1" Columns="5"/></ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+            <ListBoxItem>
+              <StackPanel Spacing="6">
+                <PathIcon Data="M0,0 H20 V16 H0 Z M1.5,1.5 V14.5 H18.5 V1.5 Z M5,5 H15 V11 H5 Z"/>
+                <TextBlock Text="Flotante"/>
+              </StackPanel>
+            </ListBoxItem>
+            <ListBoxItem>
+              <StackPanel Spacing="6">
+                <PathIcon Data="M0,0 H20 V16 H0 Z M1.5,1.5 V14.5 H18.5 V1.5 Z M4,3.5 H16 V7 H4 Z"/>
+                <TextBlock Text="Arriba"/>
+              </StackPanel>
+            </ListBoxItem>
+            <ListBoxItem>
+              <StackPanel Spacing="6">
+                <PathIcon Data="M0,0 H20 V16 H0 Z M1.5,1.5 V14.5 H18.5 V1.5 Z M4,9 H16 V12.5 H4 Z"/>
+                <TextBlock Text="Abajo"/>
+              </StackPanel>
+            </ListBoxItem>
+            <ListBoxItem>
+              <StackPanel Spacing="6">
+                <PathIcon Data="M0,0 H20 V16 H0 Z M1.5,1.5 V14.5 H18.5 V1.5 Z M3.5,4 H8 V12 H3.5 Z"/>
+                <TextBlock Text="Izquierda"/>
+              </StackPanel>
+            </ListBoxItem>
+            <ListBoxItem>
+              <StackPanel Spacing="6">
+                <PathIcon Data="M0,0 H20 V16 H0 Z M1.5,1.5 V14.5 H18.5 V1.5 Z M12,4 H16.5 V12 H12 Z"/>
+                <TextBlock Text="Derecha"/>
+              </StackPanel>
+            </ListBoxItem>
+          </ListBox>
+          <TextBlock Classes="help" FontSize="13" x:Name="PlaceHint" Margin="0,7,0,9"/>
+          <Border Height="1" Background="{StaticResource Rule}" Margin="0,4,0,14"/>
+          <Grid ColumnDefinitions="*,*" ColumnSpacing="24">
+            <StackPanel>
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Classes="title" Text="Ancho máximo"/>
+                <TextBlock x:Name="WidthValue" Grid.Column="1" FontWeight="SemiBold" Foreground="{StaticResource Mint}"/>
+              </Grid>
+              <Slider x:Name="MaxWidthPercent" Minimum="10" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True"
+                      SmallChange="1" LargeChange="10" AutomationProperties.Name="Ancho máximo en porcentaje"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1">
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Classes="title" Text="Alto máximo"/>
+                <TextBlock x:Name="HeightValue" Grid.Column="1" FontWeight="SemiBold" Foreground="{StaticResource Mint}"/>
+              </Grid>
+              <Slider x:Name="MaxHeightPercent" Minimum="10" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True"
+                      SmallChange="1" LargeChange="10" AutomationProperties.Name="Alto máximo en porcentaje"/>
+            </StackPanel>
+          </Grid>
+          <TextBlock Classes="help" FontSize="13" Margin="0,3,0,8"
+                     Text="Los límites se calculan sobre la ventana de origen. Si no se detecta, se usa el área útil de la pantalla."/>
+        </StackPanel>
+        <StackPanel x:Name="StyleSettings">
+          <Grid ColumnDefinitions="*,Auto" Margin="0,10,0,6">
+            <TextBlock Classes="title" Text="Modo de subtítulos"/>
+            <ToggleSwitch Grid.Column="1" x:Name="Subtitles" OffContent="" OnContent="" MinWidth="0" Padding="0"
+                          AutomationProperties.Name="Modo de subtítulos"/>
+          </Grid>
+          <TextBlock x:Name="SubtitleHelp" Classes="help" FontSize="13" Margin="0,0,0,10"
+                     Text="Se muestra solo la traducción. Cierra con la ×, con clic derecho o con Esc."/>
+          <Grid x:Name="OriginalRow" ColumnDefinitions="*,Auto" Margin="0,0,0,10">
+            <TextBlock Classes="title" Text="Mostrar el texto original"/>
+            <ToggleSwitch Grid.Column="1" x:Name="ShowOriginal" OffContent="" OnContent="" MinWidth="0" Padding="0"
+                          AutomationProperties.Name="Mostrar el texto original"/>
+          </Grid>
+          <Border Height="1" Background="{StaticResource Rule}"/>
+          <Grid Margin="0,13,0,0" ColumnDefinitions="*,Auto,108" RowDefinitions="Auto,Auto" RowSpacing="7">
+            <TextBlock Classes="title" Text="Fuente"/>
+            <TextBlock Classes="title" Grid.Column="2" Text="Tamaño"/>
+            <ComboBox Grid.Row="1" x:Name="Fonts" Margin="0,0,12,0" MaxDropDownHeight="240" HorizontalAlignment="Stretch"
+                      HorizontalContentAlignment="Stretch" AutomationProperties.Name="Tipo de letra">
+              <ComboBox.ItemTemplate>
+                <DataTemplate x:CompileBindings="False"><TextBlock Text="{Binding}" TextTrimming="CharacterEllipsis"/></DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+            <Grid x:Name="WeightColumn" Grid.Column="1" Grid.RowSpan="2" RowDefinitions="Auto,Auto" RowSpacing="7"
+                  Width="138" Margin="0,0,12,0" IsVisible="False">
+              <TextBlock Classes="title" Text="Grosor"/>
+              <ComboBox Grid.Row="1" x:Name="SubtitleWeight" HorizontalAlignment="Stretch" MaxDropDownHeight="300"
+                        AutomationProperties.Name="Grosor de la fuente de los subtítulos"/>
+            </Grid>
+            <NumericUpDown x:Name="TextSize" Grid.Column="2" Grid.Row="1" Minimum="12" Maximum="40" Increment="1"
+                           FormatString="0" AutomationProperties.Name="Tamaño de la traducción"/>
+          </Grid>
+          <StackPanel x:Name="SubtitleSettings" IsVisible="False" Margin="0,14,0,0">
+            <Grid ColumnDefinitions="180,*" ColumnSpacing="20" RowDefinitions="Auto,Auto" RowSpacing="5" Margin="0,0,0,10">
+              <TextBlock Classes="title" Text="Alineación"/>
+              <Grid Grid.Column="1" ColumnDefinitions="*,Auto">
+                <TextBlock Classes="title" Text="Interlineado"/>
+                <TextBlock x:Name="SpacingValue" Grid.Column="1" Foreground="{StaticResource Mint}" FontWeight="SemiBold"/>
+              </Grid>
+              <ComboBox x:Name="SubtitleAlignment" Grid.Row="1" HorizontalAlignment="Stretch"
+                        AutomationProperties.Name="Alineación de los subtítulos">
+                <ComboBoxItem Content="Automática"/>
+                <ComboBoxItem Content="Izquierda"/>
+                <ComboBoxItem Content="Centrado"/>
+                <ComboBoxItem Content="Derecha"/>
+                <ComboBoxItem Content="Justificado"/>
+              </ComboBox>
+              <Slider x:Name="LineSpacing" Grid.Row="1" Grid.Column="1" Minimum="100" Maximum="220"
+                      TickFrequency="5" IsSnapToTickEnabled="True" SmallChange="5" LargeChange="10"
+                      AutomationProperties.Name="Interlineado de los subtítulos en porcentaje"/>
+            </Grid>
+          </StackPanel>
+        </StackPanel>
+        <StackPanel x:Name="ColorSettings" IsVisible="False">
+          <StackPanel x:Name="BackgroundSettings">
+            <TextBlock Classes="title" Text="Color de fondo de la tarjeta" Margin="0,14,0,6"/>
+            <Grid ColumnDefinitions="*,108">
+              <StackPanel x:Name="Swatches" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center"/>
+              <TextBox Grid.Column="1" x:Name="Hex" MaxLength="7" TextAlignment="Center" PlaceholderText="#121620"
+                       AutomationProperties.Name="Color de fondo hexadecimal"/>
+            </Grid>
+            <Grid ColumnDefinitions="*,Auto" Margin="0,14,0,0">
+              <TextBlock Classes="title" Text="Transparencia del fondo"/>
+              <TextBlock x:Name="Percent" Grid.Column="1" Foreground="{StaticResource Mint}" FontWeight="SemiBold"/>
+            </Grid>
+            <Slider x:Name="Transparency" Minimum="0" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True"
+                    SmallChange="1" LargeChange="10" AutomationProperties.Name="Transparencia del fondo en porcentaje"/>
+          </StackPanel>
+          <StackPanel x:Name="SubtitleColors" Margin="0,10,0,0">
+            <Grid ColumnDefinitions="86,*,108" RowDefinitions="Auto,Auto" RowSpacing="10">
+              <TextBlock Classes="title" Text="Texto"/>
+              <StackPanel Grid.Column="1" x:Name="TextSwatches" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center"/>
+              <TextBox Grid.Column="2" x:Name="TextColor" MaxLength="7" TextAlignment="Center" PlaceholderText="#FFFFFF"
+                       AutomationProperties.Name="Color del texto en hexadecimal"/>
+              <TextBlock Grid.Row="1" Classes="title" Text="Contorno"/>
+              <StackPanel Grid.Row="1" Grid.Column="1" x:Name="OutlineSwatches" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center"/>
+              <TextBox Grid.Row="1" Grid.Column="2" x:Name="OutlineColor" MaxLength="7" TextAlignment="Center" PlaceholderText="#000000"
+                       AutomationProperties.Name="Color del contorno en hexadecimal"/>
+            </Grid>
+            <Grid ColumnDefinitions="Auto,*,58" ColumnSpacing="16" Margin="0,9,0,0">
+              <TextBlock Classes="title" Text="Grosor del contorno"/>
+              <Slider Grid.Column="1" x:Name="OutlineWidth" Minimum="0" Maximum="6" TickFrequency="1" IsSnapToTickEnabled="True"
+                    SmallChange="1" LargeChange="1" AutomationProperties.Name="Grosor del contorno"/>
+              <TextBlock x:Name="ThicknessLabel" Grid.Column="2" Foreground="{StaticResource Mint}" FontWeight="SemiBold"
+                         HorizontalAlignment="Right" VerticalAlignment="Center"/>
+            </Grid>
+            <Grid ColumnDefinitions="*,Auto" Margin="0,5,0,0">
+              <TextBlock Classes="title" Text="Fondo de subtítulos"/>
+              <ToggleSwitch Grid.Column="1" x:Name="SubtitleBackground" OffContent="" OnContent="" MinWidth="0" Padding="0"
+                            AutomationProperties.Name="Fondo de subtítulos"/>
+            </Grid>
+            <StackPanel x:Name="SubtitleBackgroundSettings" IsVisible="False" Margin="0,6,0,0">
+              <Grid ColumnDefinitions="86,*,108">
+                <TextBlock Classes="title" Text="Fondo"/>
+                <StackPanel Grid.Column="1" x:Name="SubtitleBackgroundSwatches" Orientation="Horizontal"
+                            Spacing="6" VerticalAlignment="Center"/>
+                <TextBox Grid.Column="2" x:Name="SubtitleBackgroundColor" TextAlignment="Center" MaxLength="7"
+                         PlaceholderText="#121620" AutomationProperties.Name="Color de fondo de los subtítulos en hexadecimal"/>
+              </Grid>
+              <Grid ColumnDefinitions="Auto,*,58" ColumnSpacing="16" Margin="0,9,0,0">
+                <TextBlock Classes="title" Text="Transparencia del fondo"/>
+                <Slider Grid.Column="1" x:Name="SubtitleTransparency" Minimum="0" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True"
+                      SmallChange="1" LargeChange="10" AutomationProperties.Name="Transparencia del fondo de subtítulos en porcentaje"/>
+                <TextBlock x:Name="SubtitlePercent" Grid.Column="2" Foreground="{StaticResource Mint}" FontWeight="SemiBold"
+                           HorizontalAlignment="Right" VerticalAlignment="Center"/>
+              </Grid>
+            </StackPanel>
+          </StackPanel>
+        </StackPanel>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

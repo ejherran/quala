@@ -1,0 +1,61 @@
+name: Comprobar Quala
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    name: Quala · ${{ matrix.target }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            target: Windows
+          - os: ubuntu-latest
+            target: Linux
+          - os: macos-latest
+            target: MacOS
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - name: Preparar el escritorio virtual de Linux
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends xvfb xauth xdotool x11-utils libx11-xcb1 libfontconfig1 fonts-dejavu-core
+      - name: Comparar Git, probar ambas ediciones y medir rendimiento desde el ZIP
+        shell: pwsh
+        run: ./tools/test-packaging.ps1 -CheckIndex
+      - name: Empaquetar y probar el ejecutable nativo
+        shell: pwsh
+        run: |
+          $target = '${{ matrix.target }}'
+          $project = "Quala.$target/Quala.$target.csproj"
+          $rid = (Select-Xml -Path $project -XPath '//RuntimeIdentifier').Node.InnerText
+          if ($rid -ne [Runtime.InteropServices.RuntimeInformation]::RuntimeIdentifier) {
+            throw "Este agente no puede ejecutar la prueba nativa de $rid."
+          }
+          ./tools/build.ps1 -Target $target -Offline
+      - name: Validar el paquete extraído en Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./tools/test-release.ps1 -Target Windows -Native Desktop
+      - name: Validar la captura, los atajos y la segunda instancia en X11
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          unset WAYLAND_DISPLAY
+          xvfb-run -a -s '-screen 0 1600x900x24 -nolisten tcp' pwsh -NoProfile -File ./tools/test-release.ps1 -Target Linux -Native Desktop -X11
+      - name: Validar Quala.app sin solicitar permiso de grabación
+        if: runner.os == 'macOS'
+        shell: pwsh
+        run: |
+          plutil -lint ./Quala.MacOS/Info.plist
+          if ($LASTEXITCODE) { throw 'Info.plist inválido.' }
+          ./tools/test-release.ps1 -Target MacOS -Native Window

@@ -1,0 +1,28 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Quala.Desktop.AiEditor">
+  <StackPanel>
+    <Grid ColumnDefinitions="*,Auto">
+      <TextBlock x:Name="ModelName" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="{StaticResource Mint}"/>
+      <HyperlinkButton Grid.Column="1" x:Name="KeyLink" Content="Obtener clave ↗" Padding="4,4"
+                       ToolTip.Tip="Abre la página de claves del proveedor en tu navegador"/>
+    </Grid>
+    <DockPanel Margin="0,5,0,0">
+      <Button DockPanel.Dock="Right" x:Name="RemoveKey" Classes="remove" Content="Borrar clave" IsVisible="False"/>
+      <TextBox x:Name="Secret" PasswordChar="●"/>
+    </DockPanel>
+    <TextBlock x:Name="StorageHint" Classes="help" FontSize="13" Margin="0,4,0,0"/>
+    <Grid x:Name="RouterCheck" IsVisible="False" ColumnDefinitions="Auto,*" ColumnSpacing="10" Margin="0,8,0,0">
+      <Button x:Name="QuotaButton" Click="CheckQuota" Content="Consultar cuota" Padding="10,6" FontSize="13"/>
+      <TextBlock x:Name="QuotaResult" Grid.Column="1" Classes="help" FontSize="13" VerticalAlignment="Center"/>
+    </Grid>
+    <Grid ColumnDefinitions="*,Auto" Margin="0,12,0,0">
+      <TextBlock Text="Límite diario de solicitudes" VerticalAlignment="Center" FontWeight="SemiBold"/>
+      <TextBox Grid.Column="1" x:Name="DailyLimit" TextAlignment="Right" Width="108"
+               AutomationProperties.Name="Límite diario de solicitudes"/>
+    </Grid>
+    <TextBlock x:Name="ResetHint" Classes="help" FontSize="13" Margin="0,5,0,0"/>
+    <TextBlock x:Name="Privacy" Classes="help" Margin="0,9,0,0" FontSize="13" Foreground="#FFDA9A"/>
+    <HyperlinkButton x:Name="BillingLink" IsVisible="False" Content="Configurar facturación de la API ↗"
+                     NavigateUri="https://platform.openai.com/account/billing/overview" Padding="0,4"/>
+  </StackPanel>
+</UserControl>

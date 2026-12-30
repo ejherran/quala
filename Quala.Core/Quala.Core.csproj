@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.24.4" />
+    <PackageReference Include="Microsoft.ML.Tokenizers" Version="2.0.1" />
+    <PackageReference Include="SkiaSharp" Version="3.119.4" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="3.119.4" />
+    <Content Include="../models/onnx/ch_PP-OCRv5_det_mobile.onnx;../models/onnx/en_PP-OCRv5_rec_mobile.onnx;../models/onnx/config.json;../models/onnx/source.spm;../models/onnx/vocab.json;../models/onnx/encoder_model_quantized.onnx;../models/onnx/decoder_model_merged_quantized.onnx"
+             Link="Models/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

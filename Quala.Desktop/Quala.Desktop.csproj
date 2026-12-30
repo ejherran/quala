@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- Windows receive their dependencies from the host. No parameterless XAML activation. -->
+    <NoWarn>$(NoWarn);AVLN3001</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Quala.Tests"/>
+    <ProjectReference Include="../Quala.Core/Quala.Core.csproj"/>
+    <PackageReference Include="Avalonia.Desktop" Version="$(AvaloniaVersion)"/>
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="$(AvaloniaVersion)"/>
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="$(AvaloniaVersion)"/>
+    <AvaloniaResource Include="Assets/quala.png;Assets/quala.ico;Assets/scene.png"/>
+    <Content Include="../build/branding/google-translate.png;../build/branding/google-color-short.png;../build/branding/google-white-short.png"
+             Link="Branding/%(Filename)%(Extension)" Condition="Exists('../build/branding/google-translate.png')"
+             CopyToOutputDirectory="PreserveNewest"/>
+    <EmbeddedResource Include="../PRIVACY.md" LogicalName="PRIVACY.md"/>
+    <EmbeddedResource Include="../LICENSE" LogicalName="LICENSE"/>
+    <EmbeddedResource Include="Assets/scene.png" LogicalName="scene.png"/>
+  </ItemGroup>
+</Project>

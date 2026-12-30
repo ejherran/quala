@@ -1,0 +1,436 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Quala.Desktop"
+        x:Class="Quala.Desktop.MainWindow" Classes="quala" Title="Quala" SizeToContent="WidthAndHeight" WindowStartupLocation="CenterScreen">
+  <Window.Resources>
+    <DataTemplate x:Key="ProfileItem" x:CompileBindings="False">
+      <TextBlock Text="{Binding}" TextTrimming="CharacterEllipsis" MaxWidth="346" ToolTip.Tip="{Binding}"/>
+    </DataTemplate>
+  </Window.Resources>
+  <Border x:Name="Shell" Width="496" BorderThickness="1" BorderBrush="{StaticResource Rule}">
+    <StackPanel>
+      <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto" Height="58" Margin="20,0,12,0" Background="Transparent" PointerPressed="DragHeader">
+        <Image Source="avares://Quala.Desktop/Assets/quala.png" Width="27" Height="27"/>
+        <Grid Grid.Column="1" ColumnDefinitions="Auto,*" ColumnSpacing="9" Margin="10,0" VerticalAlignment="Center">
+          <TextBlock Text="Quala" FontSize="19" FontWeight="Bold" VerticalAlignment="Center"/>
+          <TextBlock Grid.Column="1" x:Name="VersionLabel" FontSize="13" FontWeight="SemiBold"
+                     Foreground="{StaticResource Muted}" Margin="0,4,0,0" VerticalAlignment="Center"
+                     TextTrimming="CharacterEllipsis"/>
+        </Grid>
+        <Button Grid.Column="2" x:Name="SettingsButton" Classes="tool" ToolTip.Tip="Ajustes" AutomationProperties.Name="Ajustes" Click="EditSettings">
+          <PathIcon Data="M1,4 H5 A3,3 0 0 1 11,4 H21 V6 H11 A3,3 0 0 1 5,6 H1 Z M1,14 H11 A3,3 0 0 1 17,14 H21 V16 H17 A3,3 0 0 1 11,16 H1 Z"/>
+        </Button>
+        <Button Grid.Column="3" Classes="tool" ToolTip.Tip="Minimizar" AutomationProperties.Name="Minimizar" Click="Minimize">
+          <PathIcon Width="14" Height="2" Data="M0 0 H14 V2 H0Z"/>
+        </Button>
+        <Button Grid.Column="4" Classes="tool" ToolTip.Tip="Salir" AutomationProperties.Name="Salir" Click="Exit">
+          <PathIcon Width="14" Height="14" Data="M0,1.6 L1.6,0 8,6.4 14.4,0 16,1.6 9.6,8 16,14.4 14.4,16 8,9.6 1.6,16 0,14.4 6.4,8 Z"/>
+        </Button>
+      </Grid>
+      <ScrollViewer x:Name="HomeScroll" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel x:Name="Dashboard" Margin="23,4,23,22">
+          <Border CornerRadius="14" ClipToBounds="True">
+            <Grid>
+              <Image Source="avares://Quala.Desktop/Assets/scene.png" Width="448" Height="160" x:Name="Practice" RenderOptions.BitmapInterpolationMode="HighQuality"/>
+              <Border Background="#D20E1322" CornerRadius="8" Padding="11,6" Margin="12"
+                      HorizontalAlignment="Left" VerticalAlignment="Top">
+                <StackPanel Orientation="Horizontal" Spacing="9">
+                  <TextBlock FontSize="13" FontWeight="SemiBold" Text="Inglés"/>
+                  <Path Stroke="{StaticResource Mint}" StrokeThickness="1.6" VerticalAlignment="Center" Data="M1,6 H16 M11,1 L16,6 11,11"/>
+                  <TextBlock FontSize="13" FontWeight="SemiBold" Text="Español"/>
+                </StackPanel>
+              </Border>
+            </Grid>
+          </Border>
+          <TextBlock x:Name="Hint" Classes="help" FontSize="13" TextAlignment="Center" Margin="0,10,0,15"/>
+          <Button Classes="action primary" x:Name="CaptureButton" Click="SelectArea">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+              <Path Stroke="#102723" StrokeThickness="1.8" VerticalAlignment="Center" Width="20" Height="20"
+                    Data="M2 7V2H7 M13 2H18V7 M18 13V18H13 M7 18H2V13 M6 10H14 M10 6V14"/>
+              <TextBlock Grid.Column="1" Text="Seleccionar área" VerticalAlignment="Center" Margin="12,0"/>
+              <Border Grid.Column="2" Classes="key" BorderBrush="#39B98E" Background="#54D9AC">
+                <TextBlock x:Name="Hotkey" FontSize="13"/>
+              </Border>
+            </Grid>
+          </Button>
+          <Button Classes="action secondary" x:Name="RepeatButton" Click="Repeat" IsEnabled="False" Margin="0,10,0,0">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+              <Path Stroke="#BBC6DC" StrokeThickness="1.8" VerticalAlignment="Center" Width="20" Height="20"
+                    Data="M2 9A8 8 0 1 1 4 15 M2 2 V9H9"/>
+              <TextBlock Grid.Column="1" Text="Repetir última área" VerticalAlignment="Center" Margin="12,0"/>
+              <Border Grid.Column="2" Classes="key"><TextBlock x:Name="RepeatKey" FontSize="13"/></Border>
+            </Grid>
+          </Button>
+          <Border Classes="section" Padding="15,6" Margin="0,16,0,0">
+            <StackPanel>
+              <Grid ColumnDefinitions="24,Auto,*,Auto" Height="46" ColumnSpacing="8">
+                <Path Classes="symbol" Data="M1,4 H13 M7,1 V4 M10,4 C9,9 6,13 2,15 M4,7 C5,10 8,13 10,13 M11,19 L15,8 19,19 M12,16 H18"/>
+                <TextBlock Grid.Column="1" Text="Traductor" Classes="rowLabel"/>
+                <ComboBox x:Name="QuickProvider" Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Stretch" HorizontalContentAlignment="Right"
+                          BorderThickness="0" Background="Transparent" CornerRadius="7" MaxDropDownHeight="320"
+                          Foreground="{StaticResource Mint}" AutomationProperties.Name="Traductor"
+                          ToolTip.Tip="Cambiar el traductor para las próximas capturas"/>
+                <Button x:Name="ModePicker" Grid.Column="3" Click="EditSettings" Classes="tool"
+                        ToolTip.Tip="Configurar traductores" AutomationProperties.Name="Configurar traductores">
+                  <Path Stroke="{StaticResource Muted}" StrokeThickness="1.5" Data="M1,15 L2,11 12,1 15,4 5,14 Z M10,3 L13,6"/>
+                </Button>
+              </Grid>
+              <TextBlock x:Name="ActiveModel" IsVisible="False" Margin="32,-3,0,8" FontSize="12"
+                         Foreground="{StaticResource Muted}" TextTrimming="CharacterEllipsis"/>
+              <TextBlock x:Name="QuickProviderError" Classes="help" Foreground="#FFA09B" Margin="32,0,0,8"
+                         IsVisible="{Binding #QuickProviderError.Text, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+              <Border Height="1" Background="{StaticResource Rule}"/>
+              <Grid ColumnDefinitions="24,Auto,*,Auto" Height="46" ColumnSpacing="8">
+                <Path Classes="symbol" Data="M1,6 L10,1 19,6 10,11 Z M1,10 L10,15 19,10 M1,14 L10,19 19,14"/>
+                <TextBlock Grid.Column="1" Text="Perfil" Classes="rowLabel"/>
+                <ComboBox x:Name="QuickProfile" Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Stretch" HorizontalContentAlignment="Right"
+                          BorderThickness="0" Background="Transparent" CornerRadius="7" MaxDropDownHeight="240"
+                          ItemTemplate="{StaticResource ProfileItem}" AutomationProperties.Name="Perfil de apariencia"
+                          ToolTip.Tip="Cambiar la apariencia de las próximas traducciones"/>
+                <Button x:Name="QuickAppearance" Grid.Column="3" Click="EditAppearance" Classes="tool"
+                        ToolTip.Tip="Editar apariencia y perfiles" AutomationProperties.Name="Apariencia">
+                  <Path Stroke="{StaticResource Muted}" StrokeThickness="1.5" Data="M1,15 L2,11 12,1 15,4 5,14 Z M10,3 L13,6"/>
+                </Button>
+              </Grid>
+            </StackPanel>
+          </Border>
+          <TextBlock x:Name="QuickProfileError" Classes="help" Foreground="#FFA09B" Margin="0,8,0,0"
+                     IsVisible="{Binding #QuickProfileError.Text, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+          <Border x:Name="QuotaNotice" IsVisible="False" CornerRadius="10" Padding="14,10" Background="#352C21" Margin="0,12,0,0">
+            <TextBlock x:Name="QuotaText" TextWrapping="Wrap" Foreground="#FFDA9A" FontSize="13"/>
+          </Border>
+          <Border x:Name="UsagePanel" IsVisible="False" CornerRadius="12" Padding="15,12" Background="#1A202E" Margin="0,12,0,0">
+            <StackPanel Spacing="8">
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock x:Name="UsageTitle" FontWeight="SemiBold"/>
+                <TextBlock x:Name="UsagePercent" Grid.Column="1" FontWeight="Bold" Foreground="{StaticResource Mint}"/>
+              </Grid>
+              <ProgressBar x:Name="Meter" Height="6" Minimum="0" Maximum="100" CornerRadius="3"
+                           Background="#353D50" Foreground="{StaticResource Mint}" AutomationProperties.Name="Porcentaje de consumo"/>
+              <TextBlock x:Name="UsageText" FontSize="13" Foreground="{StaticResource Muted}" TextWrapping="Wrap"/>
+              <TextBlock x:Name="UsageAlert" IsVisible="False" FontSize="13" TextWrapping="Wrap" Foreground="#FFD38A"/>
+            </StackPanel>
+          </Border>
+          <Image x:Name="GoogleAction" Width="176" Height="16" Margin="0,12,0,0" IsVisible="False"
+                 AutomationProperties.Name="Traducción automática de Google Translate"/>
+        </StackPanel>
+      </ScrollViewer>
+      <Viewbox x:Name="Settings" IsVisible="False" StretchDirection="DownOnly" Stretch="Uniform">
+        <Viewbox.Resources>
+          <SolidColorBrush x:Key="ReadingTrack">#1B2331</SolidColorBrush>
+          <SolidColorBrush x:Key="ReadingThumb">#7889A6</SolidColorBrush>
+        </Viewbox.Resources>
+        <Grid x:Name="SettingsBody" Height="654" Width="840">
+          <Grid x:Name="SettingsPages" ColumnDefinitions="182,*">
+            <Border Background="#10151F" BorderBrush="{StaticResource Rule}" BorderThickness="0,0,1,0" Padding="12,23,12,14">
+              <DockPanel LastChildFill="False">
+                <TextBlock DockPanel.Dock="Top" Text="AJUSTES" Classes="eyebrow" Margin="13,1,0,16"/>
+                <Button DockPanel.Dock="Bottom" x:Name="HomeButton" Classes="nav" Click="CancelSettings">
+                  <StackPanel Orientation="Horizontal" Spacing="12">
+                    <Path Classes="symbol" Data="M2,10 H19 M9,3 L2,10 9,17"/>
+                    <TextBlock Text="Volver al inicio"/>
+                  </StackPanel>
+                </Button>
+                <StackPanel DockPanel.Dock="Top" Spacing="6">
+                <Button x:Name="GeneralButton" Classes="nav" Click="Navigate" AutomationProperties.Name="General">
+                  <StackPanel Orientation="Horizontal" Spacing="12">
+                    <Path Classes="symbol" Stroke="{Binding $parent[Button].Foreground}" Data="M1,5 H5 M10,5 H19 M1,15 H11 M16,15 H19 M5,5 A2.5,2.5 0 1 1 10,5 A2.5,2.5 0 1 1 5,5 M11,15 A2.5,2.5 0 1 1 16,15 A2.5,2.5 0 1 1 11,15"/>
+                    <TextBlock Text="General"/>
+                  </StackPanel>
+                </Button>
+                <Button x:Name="ProviderButton" Classes="nav" Click="Navigate" AutomationProperties.Name="Traductores">
+                  <StackPanel Orientation="Horizontal" Spacing="12">
+                    <Path Classes="symbol" Stroke="{Binding $parent[Button].Foreground}" Data="M1,4 H13 M7,1 V4 M10,4 C9,9 6,13 2,15 M4,7 C5,10 8,13 10,13 M11,19 L15,8 19,19 M12,16 H18"/>
+                    <TextBlock Text="Traductores"/>
+                  </StackPanel>
+                </Button>
+                <Button x:Name="AppearanceButton" Classes="nav" Click="Navigate" AutomationProperties.Name="Apariencia">
+                  <StackPanel Orientation="Horizontal" Spacing="12">
+                    <Path Classes="symbol" Stroke="{Binding $parent[Button].Foreground}" Data="M1,6 L10,1 19,6 10,11 Z M1,10 L10,15 19,10 M1,14 L10,19 19,14"/>
+                    <TextBlock Text="Apariencia"/>
+                  </StackPanel>
+                </Button>
+                <Button x:Name="AboutButton" Classes="nav" Click="Navigate" AutomationProperties.Name="Acerca de">
+                  <StackPanel Orientation="Horizontal" Spacing="12">
+                    <Path Classes="symbol" Stroke="{Binding $parent[Button].Foreground}" Data="M1,10 A9,9 0 1 1 19,10 A9,9 0 1 1 1,10 M10,8 V15 M10,5 V6"/>
+                    <TextBlock Text="Acerca de"/>
+                  </StackPanel>
+                </Button>
+                </StackPanel>
+              </DockPanel>
+            </Border>
+            <Grid Grid.Column="1" Margin="26,20,26,18">
+              <Grid x:Name="GeneralPage" RowDefinitions="Auto,*,Auto" IsVisible="False">
+                <TextBlock Classes="pageTitle" Text="General"/>
+                <ScrollViewer x:Name="GeneralScroll" Grid.Row="1" Classes="settingsScroll">
+                  <StackPanel Spacing="12">
+                    <TextBlock Classes="eyebrow" Text="ATAJOS DE TECLADO"/>
+                    <Border Classes="section">
+                      <StackPanel Spacing="15">
+                        <Grid ColumnDefinitions="*,Auto">
+                          <StackPanel VerticalAlignment="Center" Spacing="4">
+                            <TextBlock Classes="rowLabel" Text="Seleccionar área"/>
+                            <TextBlock Classes="detail" Text="Activa la captura desde cualquier aplicación."/>
+                          </StackPanel>
+                          <ComboBox Grid.Column="1" x:Name="KeyChoice" Width="100" AutomationProperties.Name="Tecla de captura"/>
+                        </Grid>
+                        <Border Classes="line"/>
+                        <Grid ColumnDefinitions="*,Auto">
+                          <TextBlock Classes="rowLabel" Text="Repetir la última área"/>
+                          <Border Classes="key" Grid.Column="1"><TextBlock x:Name="RepeatChoice"/></Border>
+                        </Grid>
+                        <Border Classes="line"/>
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                          <TextBlock Classes="rowLabel" Text="Volver a traducir después de corregir el original"/>
+                          <Border Classes="key" Grid.Column="1"><TextBlock Text="Ctrl + Entrar"/></Border>
+                        </Grid>
+                        <Border Classes="line"/>
+                        <Grid ColumnDefinitions="*,Auto">
+                          <TextBlock Classes="rowLabel" Text="Cerrar la traducción o cancelar una captura"/>
+                          <Border Classes="key" Grid.Column="1"><TextBlock Text="Esc"/></Border>
+                        </Grid>
+                      </StackPanel>
+                    </Border>
+                    <TextBlock Classes="eyebrow" Text="CACHÉ Y DIAGNÓSTICO" Margin="0,12,0,0"/>
+                    <Border Classes="section">
+                      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="20">
+                        <StackPanel Spacing="5">
+                          <TextBlock Classes="rowLabel" Text="Caché de traducciones"/>
+                          <TextBlock x:Name="CacheInfo" Classes="detail" Text="Reutiliza las frases repetidas."/>
+                        </StackPanel>
+                        <Button x:Name="ClearCacheButton" Grid.Column="1" Click="ClearCache" Content="Vaciar caché"
+                                ToolTip.Tip="Elimina las traducciones guardadas y conserva los contadores."/>
+                      </Grid>
+                    </Border>
+                    <Border Classes="section">
+                      <StackPanel Spacing="10">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="20">
+                          <StackPanel Spacing="5">
+                            <TextBlock Classes="rowLabel" Text="Diagnóstico de sesión"/>
+                            <TextBlock Classes="detail" Text="Últimos 64 eventos técnicos. Se borran al cerrar Quala." TextWrapping="Wrap"/>
+                          </StackPanel>
+                          <Button Grid.Column="1" x:Name="ShowDiagnostics" Content="Ver registro" Click="ToggleDiagnostics"/>
+                        </Grid>
+                        <TextBox x:Name="DiagnosticsText" IsVisible="False" IsReadOnly="True" AcceptsReturn="True"
+                                 TextWrapping="Wrap" MaxHeight="180" FontSize="13" AutomationProperties.Name="Registro técnico"/>
+                      </StackPanel>
+                    </Border>
+                  </StackPanel>
+                </ScrollViewer>
+                <StackPanel Grid.Row="2">
+                  <TextBlock x:Name="GeneralError" Classes="error"/>
+                  <Border Classes="footer">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+                      <Button Classes="save" Content="Cancelar" Click="CancelSettings"/>
+                      <Button x:Name="SaveGeneralButton" Classes="save primary" Content="Guardar atajo" Click="SaveGeneral"/>
+                    </StackPanel>
+                  </Border>
+                </StackPanel>
+              </Grid>
+              <Grid x:Name="AboutPage" IsVisible="False" RowDefinitions="Auto,*">
+                <TextBlock Classes="pageTitle" Text="Acerca de"/>
+                <ScrollViewer Grid.Row="1" Classes="settingsScroll">
+                  <StackPanel Spacing="14">
+                    <Border CornerRadius="13" ClipToBounds="True" Height="142">
+                      <Border.Background>
+                        <ImageBrush Source="avares://Quala.Desktop/Assets/scene.png" SourceRect="0%,0%,100%,74%" Stretch="UniformToFill"/>
+                      </Border.Background>
+                      <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                        <Grid.Background>
+                          <LinearGradientBrush StartPoint="0%,50%" EndPoint="100%,50%">
+                            <GradientStop Color="#F5111827" Offset="0"/>
+                            <GradientStop Color="#05111827" Offset="1"/>
+                          </LinearGradientBrush>
+                        </Grid.Background>
+                        <Image Source="avares://Quala.Desktop/Assets/quala.png" Width="52" Height="52" Margin="24,0,0,0"/>
+                        <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center">
+                          <TextBlock Text="Quala" FontSize="26" FontWeight="Bold"/>
+                          <TextBlock Text="{Binding #VersionLabel.Text}" Foreground="{StaticResource Mint}"/>
+                        </StackPanel>
+                      </Grid>
+                    </Border>
+                    <TextBlock Classes="help" Text="Selecciona texto en inglés en cualquier aplicación y lee la traducción en español. El reconocimiento de texto se realiza en tu equipo."/>
+                    <TextBlock Classes="eyebrow" Text="PRIVACIDAD Y LICENCIA" Margin="0,11,0,0"/>
+                    <Border Classes="section" Padding="8">
+                      <StackPanel Spacing="3">
+                        <Button x:Name="LocalPrivacy" Classes="nav" Content="Privacidad y uso de datos" Tag="PRIVACY.md" Click="ShowDocument"/>
+                        <Border Classes="line" Margin="12,0"/>
+                        <Button x:Name="LicenseButton" Classes="nav" Content="Licencia GPL-3.0-or-later" Tag="LICENSE" Click="ShowDocument"/>
+                      </StackPanel>
+                    </Border>
+                    <TextBlock Text="© 2026 Quala contributors · Sin garantía" Classes="detail"/>
+                  </StackPanel>
+                </ScrollViewer>
+              </Grid>
+              <Grid x:Name="ProviderPage" RowDefinitions="Auto,Auto,*,Auto" IsVisible="False">
+                <TextBlock Classes="pageTitle" Text="Traductores"/>
+                <StackPanel Grid.Row="1" Spacing="9">
+                  <TextBlock Classes="eyebrow" Text="PROVEEDOR"/>
+                  <ComboBox x:Name="ProviderPicker" Height="42" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                            MaxDropDownHeight="400" AutomationProperties.Name="Proveedor de traducción"/>
+                  <Border Classes="line" Margin="0,7,0,6"/>
+                </StackPanel>
+                <ScrollViewer x:Name="ProviderScroll" Grid.Row="2" Classes="settingsScroll">
+                  <StackPanel>
+                    <StackPanel x:Name="RemovalConfirmation" IsVisible="False" Spacing="10" Margin="0,8,0,0">
+                      <TextBlock x:Name="RemovalQuestion" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                      <TextBlock x:Name="RemovalDetails" Classes="help"/>
+                      <TextBlock x:Name="RemovalError" Classes="help" Foreground="#FFA09B" IsVisible="False"
+                                 Text="No se pudo guardar el cambio. La credencial se conserva."/>
+                      <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Button x:Name="CancelRemoval" Classes="action" Click="CancelCredentialRemoval">
+                          <TextBlock HorizontalAlignment="Center">Cancelar</TextBlock>
+                        </Button>
+                        <Button Grid.Column="1" x:Name="ConfirmRemoval" Classes="action" Click="ConfirmCredentialRemoval"
+                                Background="#512E36" Foreground="#FFD5D2">
+                          <TextBlock HorizontalAlignment="Center">Confirmar borrado</TextBlock>
+                        </Button>
+                      </Grid>
+                    </StackPanel>
+                    <StackPanel x:Name="SettingsDetails" Spacing="6">
+                      <local:ServerEditor x:Name="OllamaFields" IsVisible="False"/>
+                      <local:ServerEditor x:Name="StudioFields" IsVisible="False"/>
+                      <TextBlock x:Name="Unavailable" Classes="help" Foreground="#FFDA9A" IsVisible="False"/>
+                      <Button x:Name="RemoveLegacyGeminiKey" Classes="remove" Content="Borrar clave" IsVisible="False" Margin="0,8,0,0"/>
+                      <local:AiEditor x:Name="GeminiFields" IsVisible="False"/>
+                      <local:AiEditor x:Name="GroqFields" IsVisible="False"/>
+                      <local:AiEditor x:Name="RouterFields" IsVisible="False"/>
+                      <local:AiEditor x:Name="OpenAIFields" IsVisible="False"/>
+                      <Border x:Name="LocalHelp" Classes="section" Padding="22">
+                        <StackPanel Spacing="12">
+                          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                            <Border Background="#183931" CornerRadius="10" Width="42" Height="42">
+                              <Path Classes="symbol" HorizontalAlignment="Center" Stroke="{StaticResource Mint}" Data="M1,2 H19 V14 H1 Z M10,14 V18 M5,18 H15 M6,8 L9,11 14,5"/>
+                            </Border>
+                            <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
+                              <TextBlock Text="Traducción sin conexión" FontSize="17" FontWeight="SemiBold"/>
+                              <TextBlock Classes="detail" Text="Sin cuenta, claves ni límites de uso."/>
+                            </StackPanel>
+                          </Grid>
+                          <Border Classes="line" Margin="0,4"/>
+                          <TextBlock Classes="help" Text="Quala usa el modelo ligero incluido en la aplicación. Las capturas y el texto se quedan en tu equipo."/>
+                          <TextBlock Classes="detail" Text="El modelo se carga en segundo plano. Si eliges otro traductor, se libera la memoria que ocupa."/>
+                        </StackPanel>
+                      </Border>
+                      <StackPanel x:Name="MemoryFields" IsVisible="False">
+                        <TextBlock Classes="help" Text="Sin clave de API. Con un correo válido puedes traducir hasta 50.000 caracteres al día."/>
+                        <TextBlock FontWeight="SemiBold" Margin="0,15,0,0" Text="Correo electrónico (opcional)"/>
+                        <DockPanel Margin="0,6,0,0">
+                          <Button DockPanel.Dock="Right" x:Name="RemoveEmail" Classes="remove" Content="Borrar correo" IsVisible="False"/>
+                          <TextBox x:Name="MemoryEmail" PlaceholderText="Deja el campo vacío para usarlo sin correo"
+                                   AutomationProperties.Name="Correo opcional para MyMemory" MaxLength="254"/>
+                        </DockPanel>
+                        <TextBlock x:Name="MemoryLimitHelp" Classes="help" FontSize="13" Margin="0,6,0,0"/>
+                        <TextBlock Classes="help" Foreground="{StaticResource Mint}" Margin="0,10,0,0"
+                                   Text="MyMemory recibirá el texto y, si lo indicas, tu correo en la URL. Evita información personal o confidencial."/>
+                      </StackPanel>
+                      <StackPanel x:Name="ApiFields" IsVisible="False">
+                        <TextBlock Classes="help" Text="Google Translate usa tu clave de Cloud Translation API. Google puede cobrar por el uso."/>
+                        <TextBlock x:Name="SecretHelp" Classes="help"/>
+                        <DockPanel Margin="0,6,0,0">
+                          <Button DockPanel.Dock="Right" x:Name="RemoveGoogleKey" Classes="remove" Content="Borrar clave" IsVisible="False"/>
+                          <TextBox x:Name="ApiKey" PasswordChar="●" PlaceholderText="Clave de Google Cloud"/>
+                        </DockPanel>
+                        <Grid ColumnDefinitions="*,Auto" Margin="0,15,0,0">
+                          <TextBlock Text="Límite mensual de caracteres" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                          <TextBox x:Name="LimitInput" Grid.Column="1" Width="118" TextAlignment="Right"
+                                   AutomationProperties.Name="Límite mensual de caracteres"/>
+                        </Grid>
+                        <TextBlock x:Name="LimitHelp" Classes="help" FontSize="13" Margin="0,6,0,0"/>
+                        <TextBlock Classes="help" Margin="0,13,0,0" Foreground="{StaticResource Mint}"
+                                   Text="Google recibirá el texto reconocido."/>
+                      </StackPanel>
+                      <Border x:Name="OnlineNotice" IsVisible="False" Classes="section" Padding="16,12" Margin="0,8,0,0">
+                        <StackPanel Spacing="4">
+                          <TextBlock Classes="help" Text="La captura se queda en tu equipo. Usa solo tu cuenta y contenido que puedas compartir." FontSize="13"/>
+                          <WrapPanel>
+                            <HyperlinkButton x:Name="ServiceTerms" Padding="0,3,14,3" Content="Condiciones ↗"/>
+                            <HyperlinkButton x:Name="ModelTerms" Padding="0,3,14,3" Content="Modelo ↗"/>
+                            <HyperlinkButton x:Name="Regions" Padding="0,3,14,3" Content="Regiones ↗"
+                                             NavigateUri="https://ai.google.dev/gemini-api/docs/available-regions"/>
+                            <Button x:Name="PrivacyButton" Content="Privacidad" Tag="PRIVACY.md" Click="ShowDocument" Padding="8,4" FontSize="13"/>
+                          </WrapPanel>
+                          <CheckBox x:Name="Consent" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+                            <TextBlock x:Name="ConsentText" FontSize="13" TextWrapping="Wrap"/>
+                          </CheckBox>
+                        </StackPanel>
+                      </Border>
+                    </StackPanel>
+                  </StackPanel>
+                </ScrollViewer>
+                <StackPanel Grid.Row="3" x:Name="ProviderActions">
+                  <TextBlock x:Name="SettingsError" Classes="error"/>
+                  <Border Classes="footer">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+                      <Button x:Name="CancelButton" Classes="save" Click="CancelSettings" Content="Cancelar"/>
+                      <Button x:Name="SaveButton" Classes="save primary" Click="SaveSettings" Content="Guardar traductor"/>
+                    </StackPanel>
+                  </Border>
+                </StackPanel>
+              </Grid>
+              <Grid x:Name="AppearancePage" RowDefinitions="Auto,*,Auto" IsVisible="False">
+                <StackPanel>
+                  <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,14">
+                    <TextBlock Classes="pageTitle" Text="Apariencia" Margin="0"/>
+                    <Button x:Name="ResetAppearance" Grid.Column="1" Classes="subtle" Content="Restablecer" FontSize="13"
+                            ToolTip.Tip="Restablecer el perfil seleccionado" Click="ResetStyle"/>
+                  </Grid>
+                  <Grid x:Name="ProfileBar" ColumnDefinitions="Auto,*,Auto,Auto,Auto" ColumnSpacing="7" Margin="0,0,0,12">
+                    <TextBlock Text="Perfil" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                    <ComboBox x:Name="ProfilePicker" Grid.Column="1" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                              ItemTemplate="{StaticResource ProfileItem}" MaxDropDownHeight="240" AutomationProperties.Name="Perfil que se está editando"/>
+                    <Button Grid.Column="2" x:Name="NewProfile" Click="StartProfileAction" ToolTip.Tip="Crear un perfil con la apariencia actual">
+                      <StackPanel Orientation="Horizontal" Spacing="7">
+                        <Path Stroke="{StaticResource Mint}" StrokeThickness="1.7" Data="M1,7 H13 M7,1 V13" VerticalAlignment="Center"/>
+                        <TextBlock Text="Nuevo perfil"/>
+                      </StackPanel>
+                    </Button>
+                    <Button Grid.Column="3" x:Name="RenameProfile" Classes="tool" Click="StartProfileAction"
+                            ToolTip.Tip="Renombrar perfil" AutomationProperties.Name="Renombrar perfil">
+                      <Path Stroke="{StaticResource Muted}" StrokeThickness="1.5" Data="M1,15 L2,11 12,1 15,4 5,14 Z M10,3 L13,6"/>
+                    </Button>
+                    <Button Grid.Column="4" x:Name="DeleteProfile" Classes="tool" Click="StartProfileAction"
+                            ToolTip.Tip="Eliminar perfil" AutomationProperties.Name="Eliminar perfil">
+                      <Path Stroke="{StaticResource Muted}" StrokeThickness="1.5" Data="M1,4 H17 M6,4 V1 H12 V4 M3,4 L4,17 H14 L15,4 M7,7 V14 M11,7 V14"/>
+                    </Button>
+                  </Grid>
+                  <StackPanel x:Name="ProfilePrompt" Spacing="7" Margin="0,0,0,12" IsVisible="False">
+                    <TextBlock x:Name="ProfileQuestion" Classes="help" FontSize="13"/>
+                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                      <TextBox x:Name="ProfileName" PlaceholderText="Nombre del perfil" MaxLength="40"
+                               AutomationProperties.Name="Nombre del perfil" KeyDown="ProfileNameKeyDown"/>
+                      <Button x:Name="CancelProfile" Grid.Column="1" Content="Volver" Click="EndProfileAction"/>
+                      <Button x:Name="ConfirmProfile" Grid.Column="2" Classes="primary" Click="ApplyProfileAction"/>
+                    </Grid>
+                  </StackPanel>
+                  <TextBlock x:Name="ProfileError" Classes="help" Foreground="#FFA09B" Margin="0,-4,0,10"
+                             IsVisible="{Binding #ProfileError.Text, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+                </StackPanel>
+                <local:AppearanceEditor Grid.Row="1" x:Name="Appearance"/>
+                <StackPanel Grid.Row="2">
+                  <TextBlock x:Name="AppearanceError" Classes="error"/>
+                  <Border x:Name="AppearanceActions" Classes="footer">
+                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+                      <TextBlock x:Name="ProfileNotice" Classes="detail" IsVisible="False" VerticalAlignment="Center"
+                                 Text="Cambios de perfil sin guardar"/>
+                      <Button Grid.Column="1" x:Name="CancelAppearance" Classes="save" Click="CloseAppearance" Content="Cancelar"/>
+                      <Button Grid.Column="2" x:Name="SaveAppearance" Classes="save primary" Click="SaveStyle" Content="Guardar apariencia"/>
+                    </Grid>
+                  </Border>
+                </StackPanel>
+              </Grid>
+            </Grid>
+          </Grid>
+          <Grid x:Name="Legal" IsVisible="False" RowDefinitions="Auto,*" RowSpacing="16" Margin="25,18">
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock x:Name="DocumentTitle" VerticalAlignment="Center" FontSize="19" FontWeight="SemiBold"/>
+              <Button Grid.Column="1" x:Name="BackToSettings" Content="Volver a ajustes" Click="HideDocument" Padding="10,7"/>
+            </Grid>
+            <ScrollViewer x:Name="DocumentScroll" Grid.Row="1" Classes="settingsScroll" HorizontalScrollBarVisibility="Disabled">
+              <SelectableTextBlock x:Name="DocumentText" FontSize="14" TextWrapping="Wrap" LineHeight="21" Margin="0,0,12,0"/>
+            </ScrollViewer>
+          </Grid>
+        </Grid>
+      </Viewbox>
+    </StackPanel>
+  </Border>
+</Window>

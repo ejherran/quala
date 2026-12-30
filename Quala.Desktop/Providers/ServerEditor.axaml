@@ -1,0 +1,36 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Quala.Desktop.ServerEditor">
+  <StackPanel Spacing="8">
+    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+      <TextBlock Text="Servidor local · 127.0.0.1" FontWeight="SemiBold" VerticalAlignment="Center"/>
+      <TextBlock Grid.Column="1" Text="Puerto" Foreground="{StaticResource Muted}" VerticalAlignment="Center"/>
+      <TextBox Grid.Column="2" x:Name="Port" MaxLength="5" Width="94" TextAlignment="Right"
+               AutomationProperties.Name="Puerto del servidor local"/>
+    </Grid>
+    <DockPanel x:Name="TokenRow">
+      <Button DockPanel.Dock="Right" x:Name="RemoveToken" Classes="remove" Content="Borrar token" IsVisible="False"/>
+      <TextBox x:Name="Token" PasswordChar="●" PlaceholderText="Token de LM Studio (opcional)"
+               AutomationProperties.Name="Token de LM Studio (opcional)"/>
+    </DockPanel>
+    <TextBlock x:Name="TokenHint" Classes="help" FontSize="12"/>
+    <Border Background="#1A202E" CornerRadius="10" Padding="13,10">
+      <StackPanel Spacing="8">
+        <Grid ColumnDefinitions="*,Auto">
+          <TextBlock Text="Modelo de traducción" VerticalAlignment="Center" FontWeight="SemiBold"/>
+          <Button x:Name="RefreshModels" Grid.Column="1" Padding="12,6" FontSize="13"
+                  Click="Refresh" Content="Actualizar lista"/>
+        </Grid>
+        <ComboBox x:Name="Models" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                  MaxDropDownHeight="250" PlaceholderText="Elige un modelo" AutomationProperties.Name="Modelo local">
+          <ComboBox.ItemTemplate>
+            <DataTemplate x:CompileBindings="False">
+              <TextBlock Text="{Binding Id}" MaxWidth="358" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Id}"/>
+            </DataTemplate>
+          </ComboBox.ItemTemplate>
+        </ComboBox>
+        <TextBlock x:Name="State" Classes="help" FontSize="13"/>
+      </StackPanel>
+    </Border>
+    <TextBlock x:Name="Help" Classes="help" FontSize="13"/>
+  </StackPanel>
+</UserControl>

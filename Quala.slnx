@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="Quala.Core/Quala.Core.csproj" />
+  <Project Path="Quala.Desktop/Quala.Desktop.csproj" />
+  <Project Path="Quala.Windows/Quala.Windows.csproj" />
+  <Project Path="Quala.Linux/Quala.Linux.csproj" />
+  <Project Path="Quala.MacOS/Quala.MacOS.csproj" />
+  <Project Path="Quala.Tests/Quala.Tests.csproj" />
+  <Project Path="tools/Quala.Benchmarks/Quala.Benchmarks.csproj" />
+</Solution>
