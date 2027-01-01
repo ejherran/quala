@@ -18,6 +18,16 @@ sealed class WindowsPlatform : DesktopPlatform
     Action<bool>? request;
     public override bool StoresSecret => true;
     public override bool MinimizeToTray => true;
+    // The Store and the portable ZIP use the same executable. With an empty
+    // buffer, Windows reports ERROR_INSUFFICIENT_BUFFER only for a package.
+    public override bool IsMicrosoftStore { get; } = HasPackageIdentity();
+    static bool HasPackageIdentity()
+    {
+        uint length = 0;
+        return GetCurrentPackageFullName(ref length, 0) == 122;
+    }
+    [DllImport("kernel32", ExactSpelling = true)]
+    static extern int GetCurrentPackageFullName(ref uint length, nint packageFullName);
     public override string ShortcutHelp => "Atajos ocupados. Usa el botón para seleccionar el texto.";
     public override string Protect(string value) => value == "" ? "" : Convert.ToBase64String(
         ProtectedData.Protect(Encoding.UTF8.GetBytes(value), null, DataProtectionScope.CurrentUser));

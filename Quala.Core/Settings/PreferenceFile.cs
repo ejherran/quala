@@ -11,12 +11,14 @@ public enum PreferenceState { Missing, Loaded, RepairedShortcut, Damaged, Unavai
 public sealed class PreferenceFile
 {
     readonly string path;
+    readonly ICredentialStore? emailVault;
     public Preferences Saved { get; private set; }
     public PreferenceState State { get; private set; }
 
-    public PreferenceFile(string? path = null)
+    public PreferenceFile(string? path = null, ICredentialStore? emailVault = null)
     {
         this.path = path ?? Path.Combine(Preferences.Folder, "settings.json");
+        this.emailVault = emailVault;
         (Saved, State) = Read();
     }
 
@@ -43,7 +45,15 @@ public sealed class PreferenceFile
                 state = PreferenceState.RepairedShortcut;
             }
             if (root.Deserialize<Preferences>() is { Secret: not null, MonthlyLimit: > 0, MyMemoryEmail: not null } saved)
+            {
+                if (emailVault != null && saved.MyMemoryEmail.Length > 0)
+                {
+                    var email = emailVault.Unprotect(saved.MyMemoryEmail);
+                    if (email.Length == 0) return (new(), PreferenceState.Damaged);
+                    saved = saved with { MyMemoryEmail = email };
+                }
                 return (Enum.IsDefined(saved.Engine) ? saved : saved with { Engine = Engine.Local }, state);
+            }
         }
         catch (Exception ex) when (ex is JsonException or ArgumentException) { }
         return (new(), PreferenceState.Damaged);
@@ -68,11 +78,23 @@ public sealed class PreferenceFile
         }
         if (current == PreferenceState.Missing && State != PreferenceState.Missing)
             throw new IOException("Se eliminó el archivo de ajustes.");
+        var serialized = updated;
+        if (emailVault != null && updated.MyMemoryEmail.Length > 0)
+        {
+            string secret;
+            try { secret = emailVault.Protect(updated.MyMemoryEmail); }
+            catch (System.Security.Cryptography.CryptographicException ex)
+            {
+                throw new IOException("No se pudo proteger el correo.", ex);
+            }
+            if (secret.Length == 0) throw new IOException("No se pudo proteger el correo.");
+            serialized = updated with { MyMemoryEmail = secret };
+        }
         Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path))!);
         string temporary = path + ".tmp";
         using (var stream = new FileStream(temporary, FileMode.Create, FileAccess.Write, FileShare.None))
         {
-            JsonSerializer.Serialize(stream, updated);
+            JsonSerializer.Serialize(stream, serialized);
             stream.Flush(flushToDisk: true);
         }
         if (current == PreferenceState.Damaged)

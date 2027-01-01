@@ -19,6 +19,7 @@ public abstract class DesktopPlatform : IDisposable, ICredentialStore
     public virtual void Focus(nint handle) { }
     public virtual void Prepare(Window window) { }
     public virtual bool MinimizeToTray => false;
+    public virtual bool IsMicrosoftStore => false;
     public abstract Task<SKBitmap> CaptureAsync(PixelRect bounds, CancellationToken token);
     // On Wayland the compositor handles selection, positioning and permission.
     public virtual bool NativeSelection => false;

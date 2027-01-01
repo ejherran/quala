@@ -4,7 +4,7 @@
     <AnalysisLevel>10.0-recommended</AnalysisLevel>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>3.22.0</Version>
+    <Version>3.23.0</Version>
     <PackageLicenseExpression>GPL-3.0-or-later</PackageLicenseExpression>
     <Copyright>Copyright © 2026 Quala contributors</Copyright>
     <Authors>Quala contributors</Authors>

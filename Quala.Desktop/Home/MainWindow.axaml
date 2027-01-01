@@ -203,7 +203,11 @@
                       </StackPanel>
                     </Border>
                     <TextBlock Classes="eyebrow" Text="ACTUALIZACIONES" Margin="0,12,0,0"/>
-                    <Border Classes="section">
+                    <Border x:Name="StoreUpdates" Classes="section" IsVisible="False">
+                      <TextBlock Classes="rowLabel" TextWrapping="Wrap"
+                                 Text="Microsoft Store gestiona las actualizaciones de Quala."/>
+                    </Border>
+                    <Border x:Name="GitHubSettings" Classes="section">
                       <StackPanel Spacing="9">
                         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
                           <StackPanel Spacing="4" VerticalAlignment="Center">
@@ -286,6 +290,8 @@
                         <Button x:Name="LicenseButton" Classes="nav" Content="Licencia GPL-3.0-or-later" Tag="LICENSE" Click="ShowDocument"/>
                       </StackPanel>
                     </Border>
+                    <HyperlinkButton x:Name="SupportLink" Padding="0,3" Content="Soporte en GitHub Issues ↗"
+                                     NavigateUri="https://github.com/ejherran/quala/issues"/>
                     <TextBlock Text="© 2026 Quala contributors · Sin garantía" Classes="detail"/>
                   </StackPanel>
                 </ScrollViewer>
@@ -370,7 +376,7 @@
                       </StackPanel>
                       <Border x:Name="OnlineNotice" IsVisible="False" Classes="section" Padding="16,12" Margin="0,8,0,0">
                         <StackPanel Spacing="4">
-                          <TextBlock Classes="help" Text="La captura se queda en tu equipo. Usa solo tu cuenta y contenido que puedas compartir." FontSize="13"/>
+                          <TextBlock Classes="help" Text="Al activar este servicio, cada selección le enviará el texto automáticamente. La imagen se queda en tu equipo. Comparte solo contenido autorizado." FontSize="13"/>
                           <WrapPanel>
                             <HyperlinkButton x:Name="ServiceTerms" Padding="0,3,14,3" Content="Condiciones ↗"/>
                             <HyperlinkButton x:Name="ModelTerms" Padding="0,3,14,3" Content="Modelo ↗"/>

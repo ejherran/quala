@@ -1,14 +1,14 @@
-# Quala 3.22.0
+# Quala 3.23.0
 
 Quala traduce del inglés al español el texto que selecciones en pantalla. Pulsa **F7**, arrastra sobre una frase y lee la traducción en una ventana superpuesta. Funciona con documentos, páginas web, aplicaciones y juegos.
 
 **El modo local funciona sin conexión, sin cuenta y sin claves.** Usa modelos ligeros de reconocimiento y traducción. También puedes activar servicios externos, entre ellos Google Translate mediante [Cloud Translation API](https://cloud.google.com/translate). Al elegir un servicio externo se envía el texto reconocido. Las capturas se procesan en tu equipo.
 
-[Privacidad](PRIVACY.md) · [Licencia](LICENSE) · [Avisos de terceros](THIRD_PARTY_NOTICES.md) · [Compilar y probar](#compilar-y-probar) · [Colaborar](CONTRIBUTING.md) · [Seguridad](SECURITY.md)
+[Soporte en GitHub Issues](https://github.com/ejherran/quala/issues) · [Privacidad](PRIVACY.md) · [Licencia](LICENSE) · [Avisos de terceros](THIRD_PARTY_NOTICES.md) · [Compilar y probar](#compilar-y-probar) · [Colaborar](CONTRIBUTING.md) · [Seguridad](SECURITY.md)
 
 ## Primer uso en Windows
 
-1. Si ya hay otra versión abierta, selecciona **Salir** en su icono de la bandeja. Extrae todo el ZIP de Windows y abre **Quala.exe**. Junto al nombre de Quala verás la versión que está ejecutándose. Cuando una tecla está ocupada, Quala muestra la alternativa que pudo registrar.
+1. Si ya hay otra versión abierta, selecciona **Salir** en su icono de la bandeja para liberar los atajos. Si instalaste Quala desde Microsoft Store, ábrelo desde Inicio. Para la edición portátil, extrae todo el ZIP de Windows y abre **Quala.exe**. Cuando una tecla está ocupada, Quala muestra la alternativa que pudo registrar.
 2. Pulsa **F7** y arrastra alrededor de la frase de la ilustración. Deja un pequeño margen alrededor de las letras. La imagen queda fija mientras seleccionas, aunque la aplicación que estás usando puede seguir activa.
 3. Lee el original y el resultado. En la tarjeta compacta puedes corregir el inglés y pulsar **Ctrl + Entrar** para repetir la traducción. Usa el icono de copiar junto a cada idioma.
 4. Pulsa **Esc** para cerrar la tarjeta o cancelar la selección. Con **Mayús + F7** vuelves a leer la misma región. Elige otra tecla entre F2 y F11 en **Ajustes → General** si la necesitas.
@@ -33,6 +33,10 @@ El botón de ajustes en la esquina superior derecha abre una ventana más amplia
 Guarda cada sección con su propio botón. Al volver a Inicio se descartan las ediciones pendientes. Vaciar la caché y confirmar el borrado de una credencial tienen efecto inmediato.
 
 ### Actualizaciones
+
+**Microsoft Store** gestiona las actualizaciones de su edición gratuita. Esta edición no consulta las versiones de GitHub. Cada distribución conserva por separado tus ajustes, autorizaciones, perfiles y contadores. Al cambiar de edición, vuelve a configurar los servicios opcionales que quieras usar.
+
+**Descargas de GitHub**
 
 Abre **Ajustes → General → Actualizaciones** y pulsa **Comprobar ahora** para consultar la [última versión estable de Quala en GitHub](https://github.com/ejherran/quala/releases/latest). Si prefieres recibir el aviso al abrir la aplicación, activa **Comprobar al iniciar Quala** y pulsa **Guardar cambios**. Esta opción viene desactivada.
 
@@ -151,7 +155,7 @@ Quala respeta los plazos de reintento del proveedor. Para [errores temporales de
 
 Si configuraste LM Studio con un token de sesión, al reiniciar se conserva el modelo y tendrás que volver a introducir el token en **Ajustes → Traductores**. Mientras falte, el selector de Inicio omite ese servidor. Si usabas acceso anónimo, puedes seguir usándolo.
 
-El correo opcional se guarda como texto en `settings.json`. En Windows, Quala conserva los ajustes de versiones anteriores en `%LOCALAPPDATA%\Quala\settings.json` y usa DPAPI para proteger las claves con la cuenta de Windows. En los otros sistemas las claves duran una sesión y se deben volver a introducir al reiniciar.
+En Windows, la edición portátil conserva los ajustes en `%LOCALAPPDATA%\Quala\settings.json`. La edición de Microsoft Store usa su propia carpeta `Quala.Store` y protege también el correo opcional de MyMemory con DPAPI. En las descargas de GitHub ese correo se guarda como texto. En ambas ediciones de Windows las claves están protegidas con DPAPI para tu cuenta. En los otros sistemas las claves duran una sesión.
 
 Si se daña solo el campo del atajo, Quala recupera los demás ajustes e intenta usar F7. Si no puede interpretar el archivo, se inicia en local. Al guardar, conserva el original en `settings.json.damaged-…`. Si otro proceso bloquea o sustituye el archivo, Quala evita sobrescribirlo. Vuelve a abrir la aplicación cuando el archivo esté disponible.
 
@@ -183,9 +187,9 @@ Los paquetes incluyen .NET y los modelos. Las bibliotecas del escritorio y los p
 
 | Sistema | Paquete y uso | Integración |
 | --- | --- | --- |
-| Windows x64 | `Quala-3.22.0-win-x64.zip` → `Quala-3.22.0-win-x64/Quala.exe` | Atajos globales, captura GDI y bandeja del sistema. |
-| Linux x64 | `tar -xzf Quala-3.22.0-linux-x64.tar.gz` y luego `./Quala-3.22.0-linux-x64/Quala` | Escritorio gráfico con X11 o XWayland, fontconfig y las [dependencias de Avalonia](https://docs.avaloniaui.net/docs/supported-platforms). |
-| macOS con Apple Silicon | Extrae `Quala-3.22.0-osx-arm64.tar.gz`. Contiene `Quala.app`. | Versión de desarrollo sin firma de distribución ni notarización. macOS puede bloquearla. Requiere permiso para grabar la pantalla. |
+| Windows x64 | `Quala-3.23.0-win-x64.zip` → `Quala-3.23.0-win-x64/Quala.exe` | Atajos globales, captura GDI y bandeja del sistema. |
+| Linux x64 | `tar -xzf Quala-3.23.0-linux-x64.tar.gz` y luego `./Quala-3.23.0-linux-x64/Quala` | Escritorio gráfico con X11 o XWayland, fontconfig y las [dependencias de Avalonia](https://docs.avaloniaui.net/docs/supported-platforms). |
+| macOS con Apple Silicon | Extrae `Quala-3.23.0-osx-arm64.tar.gz`. Contiene `Quala.app`. | Versión de desarrollo sin firma de distribución ni notarización. macOS puede bloquearla. Requiere permiso para grabar la pantalla. |
 
 **Linux.** En X11, Quala usa Xlib para capturar y X11-XCB para los atajos. Admite imágenes BGR de 32 bits. En una sesión Wayland se necesitan [slurp](https://github.com/emersion/slurp) y [grim](https://github.com/emersion/grim) y un compositor compatible. En ese caso asigna dos atajos del escritorio a la ruta completa de Quala con `--capture` y `--repeat`. El compositor controla la selección y la posición de las ventanas. El soporte de Wayland es parcial.
 
@@ -289,8 +293,10 @@ Las líneas `Dual4K` y `Series` incluyen muestras de tiempo en milisegundos y me
 
 ## Licencia y distribución
 
+Para generar el MSIX y el ZIP de Windows juntos desde PowerShell 7.4 o posterior en Windows x64, usa `./tools/build.ps1 -Target Windows -MicrosoftStore`. Consulta [las pruebas de publicación](RELEASE.md) y [la ficha para Partner Center](STORE.md).
+
 Copyright © 2026 Quala contributors. SPDX-License-Identifier: `GPL-3.0-or-later`.
 
 Quala es software libre. Puedes redistribuirlo y modificarlo bajo la [Licencia Pública General de GNU](LICENSE), versión 3 o, a tu elección, cualquier versión posterior publicada por la Free Software Foundation. Se entrega sin garantía, incluso sin garantía implícita de comerciabilidad o idoneidad para un propósito particular. Los modelos, bibliotecas y marcas mantienen sus propias condiciones. Consulta los [créditos](CREDITOS.md) y los [avisos de terceros](THIRD_PARTY_NOTICES.md).
 
-Para preparar una publicación, ejecuta las pruebas y `./tools/build.ps1` desde la misma revisión. Publica juntos los archivos de `dist/releases/3.22.0/` en la versión de GitHub correspondiente, incluido **Quala-3.22.0-source.zip** con el código fuente, los scripts de compilación y los archivos de bloqueo. Ofrece ese código sin coste junto a los binarios mientras los distribuyas. Separa los paquetes profesionales y conserva los avisos de terceros. Comprueba las sumas con `Get-FileHash` o `sha256sum -c SHA256-All.txt`.
+Para preparar una publicación, ejecuta las pruebas y `./tools/build.ps1` desde la misma revisión. Publica juntos los archivos de `dist/releases/3.23.0/` en la versión de GitHub correspondiente, incluido **Quala-3.23.0-source.zip** con el código fuente, los scripts de compilación y los archivos de bloqueo. Ofrece ese código sin coste junto a los binarios mientras los distribuyas. Separa los paquetes profesionales y conserva los avisos de terceros. Comprueba las sumas con `Get-FileHash` o `sha256sum -c SHA256-All.txt`.

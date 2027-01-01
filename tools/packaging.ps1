@@ -107,7 +107,8 @@ function Get-QualaSourceInputs([bool]$professional) {
     '.gitignore','.gitattributes','.github/workflows/check.yml','global.json','Directory.Build.props',
         '.github/ISSUE_TEMPLATE.md','.github/PULL_REQUEST_TEMPLATE.md','CONTRIBUTING.md','SECURITY.md','RELEASE.md',
         'Quala.slnx','LICENSE','README.md','CREDITOS.md','PRIVACY.md','THIRD_PARTY_NOTICES.md',
-        'tools/build.ps1','tools/models.ps1','tools/packaging.ps1','tools/test-packaging.ps1',
+        'tools/build.ps1','tools/models.ps1','tools/packaging.ps1','tools/test-packaging.ps1','tools/store.ps1',
+        'Quala.Windows/Store/AppxManifest.xml','Quala.Windows/Store/Hero.png','STORE.md',
         'tools/test-performance.ps1','tools/test-release.ps1','tools/test-x11.sh','Quala.MacOS/Info.plist'
     foreach ($optional in 'Directory.Build.targets','Directory.Packages.props') {
         if (Test-Path -LiteralPath $optional) { $optional }

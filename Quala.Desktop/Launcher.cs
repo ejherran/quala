@@ -21,7 +21,7 @@ public static class Launcher
         // Only the command byte crosses the local per-user pipe.
         byte request = args.FirstOrDefault() switch { "--capture" => 1, "--repeat" => 2, _ => 0 };
         var user = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(Environment.UserName)))[..16];
-        var pipe = "Quala3-" + user;
+        var pipe = (platform.IsMicrosoftStore ? "Quala3-Store-" : "Quala3-") + user;
         using var instance = new Mutex(false, pipe, out bool first);
         if (!first)
         {

@@ -6,7 +6,7 @@ namespace Quala.Desktop;
 
 public partial class MainWindow
 {
-    readonly GitHubUpdates updates;
+    readonly GitHubUpdates? updates;
 
     void CheckUpdates(object? sender, RoutedEventArgs e) => _ = CheckUpdatesAsync();
 
@@ -14,7 +14,7 @@ public partial class MainWindow
 
     async Task CheckUpdatesAsync()
     {
-        if (!CheckUpdatesButton.IsEnabled || lifetime.IsCancellationRequested) return;
+        if (updates == null || !CheckUpdatesButton.IsEnabled || lifetime.IsCancellationRequested) return;
         CheckUpdatesButton.IsEnabled = false;
         UpdateStatus.Text = "Consultando GitHub…";
         ReleaseLink.IsVisible = false;

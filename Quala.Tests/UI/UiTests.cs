@@ -35,6 +35,8 @@ public sealed partial class UiTests : IAsyncDisposable
 
     class FakePlatform : DesktopPlatform
     {
+        public bool Store { get; init; }
+        public override bool IsMicrosoftStore => Store;
         public int Key, Captures;
         public override void Attach(Window home, Action<bool> onHotkey)
         {
@@ -42,7 +44,7 @@ public sealed partial class UiTests : IAsyncDisposable
         }
         public override bool SetHotkey(int key)
         {
-            if (key == 7) return false;
+            if (key == 7 && !Store) return false;
             Key = key;
             return true;
         }

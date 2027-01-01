@@ -31,7 +31,14 @@ public partial class MainWindow : Window
                       GitHubUpdates? updates = null)
     {
         InitializeComponent();
-        this.updates = updates ?? new GitHubUpdates();
+        if (platform.IsMicrosoftStore)
+        {
+            settingsFile ??= Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                "Quala.Store", "settings.json");
+            GitHubSettings.IsVisible = false;
+            StoreUpdates.IsVisible = true;
+        }
+        else this.updates = updates ?? new GitHubUpdates();
         var assembly = typeof(MainWindow).Assembly;
         var version = assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion
                       ?? assembly.GetName().Version!.ToString(3);
@@ -40,7 +47,8 @@ public partial class MainWindow : Window
         lifetime = this.UntilClosed();
         string folder = settingsFile == null ? Preferences.Folder : Path.GetDirectoryName(Path.GetFullPath(settingsFile))!;
         pipeline = service ?? new Pipeline(folder);
-        session = new ProviderSession(new PreferenceFile(settingsFile), platform, ProviderPolicy.Unavailable);
+        var file = new PreferenceFile(settingsFile, platform.IsMicrosoftStore ? platform : null);
+        session = new ProviderSession(file, platform, ProviderPolicy.Unavailable);
         capture = new CaptureCoordinator(
             () => Screens.All.Select(s => new CaptureDisplay(s.Bounds, s.Scaling)).ToArray(),
             platform, pipeline, CreateResult,
@@ -81,7 +89,7 @@ public partial class MainWindow : Window
             if (platform.SetHotkey(n)) { shortcut = n; break; }
         Refresh();
         _ = PrepareModelsAsync(startup: true);
-        if (preferences.CheckUpdatesOnStartup) _ = CheckUpdatesAsync();
+        if (updates != null && preferences.CheckUpdatesOnStartup) _ = CheckUpdatesAsync();
     }
 
     void AfterProviderChange(Engine? previous)

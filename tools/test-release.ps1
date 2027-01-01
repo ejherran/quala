@@ -98,7 +98,7 @@ foreach ($os in $targets) {
                 throw "Versión de $assembly incorrecta."
             }
         }
-        foreach ($doc in 'LICENSE','PRIVACY.md','CREDITOS.md','THIRD_PARTY_NOTICES.md','README.md','CONTRIBUTING.md','SECURITY.md','RELEASE.md') {
+        foreach ($doc in 'LICENSE','PRIVACY.md','CREDITOS.md','THIRD_PARTY_NOTICES.md','README.md','CONTRIBUTING.md','SECURITY.md','RELEASE.md','STORE.md') {
             if ((Get-FileHash -LiteralPath "$app/$doc").Hash -ne (Get-FileHash -LiteralPath "$root/$doc").Hash) {
                 throw "Documento de distribución diferente de la revisión actual en $rid ($doc)."
             }

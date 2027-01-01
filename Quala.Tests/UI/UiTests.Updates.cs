@@ -54,6 +54,46 @@ public partial class UiTests
     };
 
     [AvaloniaFact]
+    public void StoreSkipsEvenPreviouslyEnabledGitHubChecksAndProtectsEmail()
+    {
+        using var folder = new TestFolder();
+        using var platform = new FakeVault { Store = true };
+        string path = Path.Combine(folder.Path, "settings.json");
+        new Preferences(CheckUpdatesOnStartup: true).Save(path);
+        using var stub = new ProviderStub(_ => StableRelease("v99.0.1"));
+        using var http = new HttpClient(stub);
+        var home = new MainWindow(platform, path, updates: new GitHubUpdates(http));
+        try
+        {
+            home.Show();
+            Press(home, "SettingsButton");
+            Assert.True(Find<Border>(home, "StoreUpdates").IsEffectivelyVisible);
+            Assert.False(Find<Button>(home, "CheckUpdatesButton").IsEffectivelyVisible);
+            Assert.False(Find<CheckBox>(home, "CheckOnStartup").IsEffectivelyVisible);
+            Press(home, "CheckUpdatesButton");
+            Assert.Equal(0, stub.Calls);
+            Press(home, "AboutButton");
+            Assert.Equal("https://github.com/ejherran/quala/issues",
+                Find<HyperlinkButton>(home, "SupportLink").NavigateUri!.AbsoluteUri);
+            Press(home, "ProviderButton");
+            ChooseProvider(home, Engine.MyMemory);
+            const string email = "test@example.org";
+            Find<TextBox>(home, "MemoryEmail").Text = email;
+            Accept(home);
+            Press(home, "SaveButton");
+            Press(home, "SettingsButton");
+            Press(home, "SaveGeneralButton");
+            Assert.DoesNotContain(email, File.ReadAllText(path));
+            var restored = new PreferenceFile(path, platform);
+            Assert.Equal(email, restored.Saved.MyMemoryEmail);
+            Assert.Equal(Engine.MyMemory, restored.Saved.Engine);
+            new ProviderSession(restored, platform, ProviderPolicy.Unavailable).RemoveCredential(Engine.MyMemory);
+            Assert.Empty(new PreferenceFile(path, platform).Saved.MyMemoryEmail);
+        }
+        finally { home.Close(); }
+    }
+
+    [AvaloniaFact]
     public void UpdatesAreOptInAndDoNotSaveATemporaryShortcut()
     {
         using var folder = new TestFolder();

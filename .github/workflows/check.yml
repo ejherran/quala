@@ -41,7 +41,11 @@ jobs:
           if ($rid -ne [Runtime.InteropServices.RuntimeInformation]::RuntimeIdentifier) {
             throw "Este agente no puede ejecutar la prueba nativa de $rid."
           }
-          ./tools/build.ps1 -Target $target -Offline
+          if ($target -eq 'Windows') {
+            ./tools/build.ps1 -Target Windows -MicrosoftStore
+          } else {
+            ./tools/build.ps1 -Target $target -Offline
+          }
       - name: Validar el paquete extraído en Windows
         if: runner.os == 'Windows'
         shell: pwsh

@@ -1,10 +1,12 @@
-# Privacidad en Quala 3.22.0
+# Privacidad en Quala 3.23.0
 
 Quala funciona en tu equipo. El proyecto no opera un servidor de traducción, no recoge estadísticas de uso de la aplicación y no recibe tus claves.
 
 El selector **Traductor** de Inicio usa la configuración y las autorizaciones guardadas. Cambiar de traductor guarda tu elección sin hacer solicitudes a los proveedores ni reenviar la captura anterior. Si cambias de traductor o abres Ajustes, se cancela la captura pendiente y se descarta cualquier imagen que llegue tarde. Cancelar no retira el texto que ya se haya enviado. Para autorizar un servicio nuevo, abre **Ajustes → Traductores**.
 
 ## Actualizaciones
+
+Si instalaste Quala desde Microsoft Store, Windows gestiona las actualizaciones a través de la tienda. La aplicación no hace consultas de versión a GitHub. Las siguientes opciones se aplican a las descargas de GitHub.
 
 Al pulsar **Comprobar ahora** en Ajustes → General, Quala consulta por HTTPS la última versión estable de **ejherran/quala** en **api.github.com**. Si activas **Comprobar al iniciar Quala**, la misma consulta se hace una vez al abrir la aplicación, incluso con el traductor local. Está desactivada por defecto.
 
@@ -43,9 +45,9 @@ Una cuota agotada produce una traducción local. Cuando vence la pausa o se renu
 
 **Diagnóstico de sesión.** Quala conserva en memoria hasta 64 eventos técnicos. Cada evento contiene la etapa, el resultado y, si está disponible, la duración. No incluye el texto, la imagen, las credenciales, el modelo, las rutas, las direcciones de red ni los mensajes internos de las excepciones. En Ajustes → General puedes ver una copia del registro junto con la versión. Quala no lo escribe en archivos ni lo envía. Se descarta al cerrar la aplicación. Si tú lo copias, el portapapeles del sistema puede conservar esa copia.
 
-Los datos están en la carpeta Quala de los datos locales de tu usuario. En Windows corresponde a %LOCALAPPDATA%\Quala. En Linux y macOS se usa la ubicación LocalApplicationData que proporciona .NET.
+En Windows, el ZIP guarda los datos en %LOCALAPPDATA%\Quala. La edición de Microsoft Store usa una carpeta independiente llamada Quala.Store. Windows puede redirigirla al directorio LocalCache\Local del paquete dentro de %LOCALAPPDATA%\Packages\CrowGameStudio.quala_…\. Las ediciones no importan las credenciales ni los consentimientos de la otra. En Linux y macOS se usa la carpeta Quala en la ubicación LocalApplicationData que proporciona .NET.
 
-- settings.json guarda las preferencias, la versión de las condiciones aceptadas para cada servicio y el correo opcional en texto claro. Para proveedores de IA, la autorización también identifica el modelo. En Windows, las claves se protegen con DPAPI para la cuenta actual. En Linux y macOS solo permanecen en la sesión.
+- settings.json guarda las preferencias, la versión de las condiciones aceptadas para cada servicio y el correo opcional. Para proveedores de IA, la autorización también identifica el modelo. En Windows, las claves se protegen con DPAPI para la cuenta actual. La edición de Microsoft Store también protege el correo con DPAPI. Las descargas de GitHub guardan el correo en texto claro. En Linux y macOS las claves solo permanecen en la sesión.
 - Si el archivo de ajustes está dañado y no se puede interpretar, al guardar se conserva una copia local llamada `settings.json.damaged-…`. Puede contener el correo y las claves protegidas que existían al producirse el daño. No se carga automáticamente ni se actualiza al borrar credenciales. Elimínala cuando ya no necesites recuperar datos.
 - appearance.json guarda en tu equipo los nombres de los perfiles de apariencia, el perfil activo y los ajustes de presentación de cada uno, incluida la posición de la ventana flotante. Los perfiles no se envían a los proveedores. La vista previa usa la ilustración incluida en Quala.
 - Los archivos de consumo guardan el periodo y el total, sin las frases. Se conservan al cerrar Quala.
@@ -55,4 +57,8 @@ En Ajustes → General puedes vaciar las cachés sin perder los contadores. Para
 
 «Confirmar borrado» quita el dato de Quala de inmediato. Se mantienen las demás credenciales, las cachés y los contadores. Borrar una clave de API también retira la autorización de ese proveedor. Si borras la clave que necesita el traductor activo, Quala pasa al modo local. MyMemory puede seguir funcionando sin correo con su límite diario reducido.
 
-Para eliminar todos los datos locales, cierra Quala y borra la carpeta de datos del usuario. Esto elimina también los contadores locales y no cambia los registros ni la facturación de los proveedores. Para revocar una clave o solicitar la eliminación de datos remotos, acude al proveedor correspondiente.
+Para eliminar todos los datos locales de una edición, cierra Quala y borra su carpeta de datos. Esto elimina también los contadores locales y no cambia los registros ni la facturación de los proveedores. Para revocar una clave o solicitar la eliminación de datos remotos, acude al proveedor correspondiente.
+
+## Soporte
+
+«Soporte en GitHub Issues» abre el navegador. Las incidencias del proyecto son públicas. No adjuntes credenciales, ajustes, direcciones de correo ni capturas privadas. Para comunicar una vulnerabilidad, sigue las instrucciones de SECURITY.md.

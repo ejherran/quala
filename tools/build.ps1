@@ -2,16 +2,22 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 param(
     [ValidateSet('All','Windows','Linux','MacOS')] [string]$Target = 'All',
-    [switch]$Offline, [switch]$SkipArchive, [switch]$ProfessionalGemini
+    [switch]$Offline, [switch]$SkipArchive, [switch]$ProfessionalGemini, [switch]$MicrosoftStore
 )
 $ErrorActionPreference = 'Stop'
 . "$PSScriptRoot/packaging.ps1"
+if ($MicrosoftStore) {
+    if (!$IsWindows -or $Target -notin 'Windows','All' -or $SkipArchive -or $ProfessionalGemini) {
+        throw 'Microsoft Store requiere Windows y la edición general con archivos de distribución.'
+    }
+    . "$PSScriptRoot/store.ps1"
+}
 
 function Copy-QualaNotices([string]$folder, [string]$project) {
     $destination = Join-Path $folder 'licenses'
     New-Item -ItemType Directory -Path $destination -Force | Out-Null
     Copy-Item -Path 'licenses/*.txt' -Destination $destination -Force
-    Copy-Item -LiteralPath LICENSE,README.md,CREDITOS.md,PRIVACY.md,THIRD_PARTY_NOTICES.md,CONTRIBUTING.md,SECURITY.md,RELEASE.md -Destination $folder -Force
+    Copy-Item -LiteralPath LICENSE,README.md,CREDITOS.md,PRIVACY.md,THIRD_PARTY_NOTICES.md,CONTRIBUTING.md,SECURITY.md,RELEASE.md,STORE.md -Destination $folder -Force
     $assets = Get-Content "$project/obj/project.assets.json" -Raw | ConvertFrom-Json -AsHashtable
     $packages = @($assets.libraries.Values | Where-Object type -eq 'package' | ForEach-Object path)
     $runtime = Get-Content "$folder/Quala.runtimeconfig.json" -Raw | ConvertFrom-Json
@@ -120,6 +126,10 @@ try {
         if ($platform -eq 'Windows') {
             $archive = "$base.zip"
             [IO.Compression.ZipFile]::CreateFromDirectory($folder,$archive,[IO.Compression.CompressionLevel]::Fastest,$true)
+            if ($MicrosoftStore) {
+                # Only add package metadata after archiving the portable build.
+                New-QualaStorePackage -Folder $folder -Staging $staging -Version $version -Offline:$Offline
+            }
         } else {
             $archive = "$base.tar.gz"
             $sourceDir = if ($platform -eq 'MacOS') { "$base/Quala.app" } else { $base }
